@@ -772,10 +772,10 @@ footer ul{list-style:none} footer li{padding:3px 0;border-bottom:1px dashed rgba
           <!-- Niveles y cotas -->
           <line x1="286" y1="240" x2="606" y2="240" class="mano-reference"/>
           <line x1="574" y1="174" x2="620" y2="174" class="mano-reference"/>
-          <line x1="270" y1="156" x2="270" y2="240" class="mano-dim"/>
-          <line x1="264" y1="156" x2="276" y2="156" class="mano-dim"/>
+          <line x1="270" y1="214" x2="270" y2="240" class="mano-dim"/>
+          <line x1="264" y1="214" x2="276" y2="214" class="mano-dim"/>
           <line x1="264" y1="240" x2="276" y2="240" class="mano-dim"/>
-          <text x="258" y="203" class="mano-value" text-anchor="end">z</text>
+          <text x="258" y="231" class="mano-value" text-anchor="end">z</text>
           <line x1="626" y1="174" x2="626" y2="240" class="mano-dim"/>
           <line x1="620" y1="174" x2="632" y2="174" class="mano-dim"/>
           <line x1="620" y1="240" x2="632" y2="240" class="mano-dim"/>
@@ -957,11 +957,11 @@ footer ul{list-style:none} footer li{padding:3px 0;border-bottom:1px dashed rgba
 
           <line x1="470" y1="310" x2="648" y2="132" class="tainter-result"/>
           <path d="M640 138 L652 128 L644 142 Z" class="tainter-result"/>
-          <text x="466" y="326" class="tainter-result-text">la resultante pasa por C</text>
+          <text x="466" y="344" class="tainter-result-text">la resultante pasa por C</text>
 
           <!-- Volumen de presión -->
           <text x="432" y="150" class="mano-small">volumen de presión A = πR²/4</text>
-          <text x="546" y="226" class="mano-small">centroide</text>
+          <text x="498" y="242" class="mano-small">centroide</text>
 
           <!-- Ecuación -->
           <rect x="700" y="178" width="200" height="92" rx="2" class="mano-equation"/>
@@ -2302,7 +2302,7 @@ Lab("lab-torri",{title:"Tanque de Torricelli — vaciado y chorro",acc:PAL.vi,h:
  init(s){s.aux={h:s.S.h0,hist:[],t:0};s.p=[];},
  update(s,dt){const S=s.S,D=s.D();const h=s.aux.h;
   const Qout=h>0?S.Cd*D.Ao*Math.sqrt(2*S.g*h):0,Qin=S.Qin/1000;
-  s.aux.h=Math.max(0,h+(Qin-Qout)/S.A*dt*3); /* ×3 tiempo acelerado */
+  s.aux.h=clamp(h+(Qin-Qout)/S.A*dt*3,0,4.2); /* ×3 tiempo acelerado; tope = altura del tanque */
   s.aux.t+=dt*3;
   if(!s.aux.hist.length||s.aux.t-s.aux.hist[s.aux.hist.length-1][0]>.15){s.aux.hist.push([s.aux.t,s.aux.h]);if(s.aux.hist.length>260)s.aux.hist.shift();}
   /* chorro */ const v=.97*Math.sqrt(2*S.g*Math.max(0,s.aux.h));
@@ -2381,8 +2381,12 @@ Lab("lab-pelton",{title:"Chorro sobre álabe — de la placa a la turbina Pelton
    c.strokeStyle=s.acc;c.lineWidth=3;c.beginPath();c.arc(0,0,12,Math.PI*.15,Math.PI*.85);c.stroke();
    c.beginPath();c.moveTo(0,-2);c.lineTo(0,10);c.stroke();c.restore();}
   txt(c,S.mode==="serie"?"serie de álabes (todo Q)":"álabe único (Q_ef = A(V−u))",cx-70,cyw+R+26,PAL.mut,10);
-  /* partículas */ s.p.forEach(p=>{if(p.ph===0)dot(c,nx+p.x/sc*.42*sc*0+ (nx+40)+p.x*W*1.05,ny,2.8,PAL.cy);
-   else dot(c,jx+p.ex*W*1.05,ny+p.ey*H*2.4,2.8,"#8fd9ff");});
+  /* chorro continuo desde la tobera hasta el álabe */
+  const jetX0=nx+40,jetLen=Math.max(10,cx-jetX0);
+  c.lineCap="round";c.strokeStyle="rgba(63,214,246,.30)";c.lineWidth=9;c.beginPath();c.moveTo(jetX0,ny);c.lineTo(cx-2,ny);c.stroke();
+  c.strokeStyle="rgba(190,245,255,.85)";c.lineWidth=2;c.beginPath();c.moveTo(jetX0,ny);c.lineTo(cx-2,ny);c.stroke();c.lineCap="butt";
+  /* partículas */ s.p.forEach(p=>{if(p.ph===0)dot(c,jetX0+p.x/.42*jetLen,ny,2.8,PAL.cy);
+   else dot(c,cx+p.ex*W*1.3,ny+p.ey*H*2.4,2.8,"#8fd9ff");});
   /* triángulo */ if(S.vects){const tx=W*.72,ty=H*.78,k=1.6;
    arrow(c,tx,ty,tx+S.V*k,ty,PAL.cy,2.4,"V");
    arrow(c,tx,ty,tx+D.u*k,ty-26,PAL.am,2.4,"u");
@@ -2715,7 +2719,9 @@ Lab("lab-weir",{title:"Banco de vertederos — aforo y patronamiento",acc:PAL.am
   txt(c,"P="+fmt(S.P,2)+" m",cx+10,by-8,PAL.mut,10);
   /* vista frontal */ const fx=sw+14,fw=W*.16,fy=H*.1,fh=H*.34;
   c.strokeStyle="rgba(122,192,255,.35)";c.strokeRect(fx,fy,fw,fh);txt(c,"vista frontal",fx+4,fy-5,PAL.mut,9.5);
-  const wsc=fw/3.2,wb=(S.tipo==="tri"?2*S.P*Math.tan(S.th*Math.PI/360):S.b)*wsc;
+  const wsc=fw/3.2;
+  let wb=(S.tipo==="tri"?2*S.H*Math.tan(S.th*Math.PI/360):S.b)*wsc;
+  wb=Math.min(wb,fw-14);
   const cx2=fx+fw/2,ny=fy+fh*.8;
   c.strokeStyle=s.acc;c.lineWidth=2;c.beginPath();
   if(S.tipo==="tri"){c.moveTo(cx2-wb/2,ny-S.H*sc*.6);c.lineTo(cx2,ny);c.lineTo(cx2+wb/2,ny-S.H*sc*.6);}
@@ -2757,20 +2763,20 @@ Lab("lab-model",{title:"Semejanza: aliviadero modelo ↔ prototipo",acc:PAL.mg,h
   const qp=1.705*Math.pow(S.Hp,1.5);
   let Vm,Qr,Tr,FrEq,ReP,ReM,nuReq;
   if(S.crit==="fr"){Vm=Vp/Math.sqrt(Lr);Qr=Math.pow(Lr,2.5);Tr=Math.sqrt(Lr);FrEq=true;}
-  else{Vm=Vp*Lr*(nuM/nuP);Qr=Lr*(nuP/nuM);Tr=Lr/(Lr*(nuM/nuP));FrEq=false;}
+  else{Vm=Vp*Lr*(nuM/nuP);Qr=Lr*(nuP/nuM);Tr=Lr*Lr*(nuM/nuP);FrEq=false;}
   const Qp=qp*10,Qm=Qp/Qr;
   ReP=Vp*S.Hp/nuP;ReM=Vm*Hm/nuM;nuReq=nuP/Math.pow(Lr,1.5);
   const FrP=Vp/Math.sqrt(G*S.Hp),FrM=Vm/Math.sqrt(G*Hm);
   return{Lr,Hm,Vp,Vm,Qp,Qm,Qr,Tr,ReP,ReM,nuReq,nuM,FrP,FrM,FrEq};},
  init(s){s.aux={tp:0,tm:0};s.p=[];s.pm=[];},
  update(s,dt){const S=s.S,D=s.D();dt*=S.spd;
-  s.aux.tp+=dt;s.aux.tm+=dt/(S.crit==="fr"?Math.sqrt(D.Lr):D.Tr>0?1/D.Tr:1);
+  s.aux.tp+=dt;s.aux.tm+=dt/(S.crit==="fr"?Math.sqrt(D.Lr):D.Tr>0?D.Tr:1);
   const spawn=(arr,V)=>{if(Math.random()<dt*14)arr.push({x:0,y:0,t:0,v:V*rnd(.9,1.1)});
    arr.forEach(p=>{p.t+=dt;p.x=p.v*p.t*.32;p.y=.5*G*p.t*p.t*.32;});
    for(let i=arr.length-1;i>=0;i--)if(arr[i].y>1.6)arr.splice(i,1);if(arr.length>140)arr.splice(0,arr.length-140);};
   spawn(s.p,D.Vp);spawn(s.pm,D.Vm*(S.crit==="fr"?Math.sqrt(D.Lr):1));},
  draw(s,D){const c=s.ctx,W=s.W,H=s.H,S=s.S;c.clearRect(0,0,W,H);grid(c,W,H);
-  const drawSpill=(x0,w,label,Hh,parts,col,clock)=>{
+  const drawSpill=(x0,w,label,Hh,realH,parts,col,clock)=>{
    const by=H*.84,sc=(H*.5)/5.2,hh=Hh*sc,cx=x0+w*.55,crest=by-2.2*sc;
    /* embalse */ c.fillStyle=waterGrad(c,crest-hh,by,.34);c.fillRect(x0+8,crest-hh,cx-x0-8,by-(crest-hh));
    c.strokeStyle="rgba(63,214,246,.75)";c.beginPath();c.moveTo(x0+8,crest-hh);c.lineTo(cx-2,crest-hh);c.stroke();
@@ -2780,15 +2786,15 @@ Lab("lab-model",{title:"Semejanza: aliviadero modelo ↔ prototipo",acc:PAL.mg,h
    hatch(c,x0+8,by,w-16,9,"rgba(122,192,255,.3)");
    /* nappe */ parts.forEach(p=>{dot(c,cx+10+p.x*sc*2.4,crest-hh*.4+p.y*sc*2.4,2.4,col);});
    if(S.labels){chip(c,label,x0+10,H*.1,col);
-    txt(c,"H = "+fmt(Hh,2)+" m",x0+12,crest-hh-8,PAL.cy,10.5);
+    txt(c,"H = "+fmt(realH,3)+" m"+(Math.abs(Hh-realH)>1e-6?" (dibujo ×"+fmt(Hh/realH,1)+")":""),x0+12,crest-hh-8,PAL.cy,10.5);
     txt(c,"t = "+fmt(clock,1)+" s",x0+12,H*.1+30,col,11);}};
   const half=W/2-8;
-  drawSpill(6,half,"PROTOTIPO 1:1",S.Hp,s.p,PAL.bl,s.aux.tp);
-  drawSpill(W/2+2,half,"MODELO 1:"+D.Lr+(S.crit==="fr"?"":" (visual ×√Lr)"),D.Hm*(S.crit==="fr"?Math.sqrt(D.Lr):Math.sqrt(D.Lr)),s.pm,PAL.mg,s.aux.tm);
+  drawSpill(6,half,"PROTOTIPO 1:1",S.Hp,S.Hp,s.p,PAL.bl,s.aux.tp);
+  drawSpill(W/2+2,half,"MODELO 1:"+D.Lr,D.Hm*Math.sqrt(D.Lr),D.Hm,s.pm,PAL.mg,s.aux.tm);
   c.strokeStyle="rgba(122,192,255,.25)";c.setLineDash([6,5]);c.beginPath();c.moveTo(W/2,H*.08);c.lineTo(W/2,H*.9);c.stroke();c.setLineDash([]);
   const okc=S.crit==="fr"?PAL.gn:PAL.mg;
   chip(c,S.crit==="fr"?"Fr_p = Fr_m ✓ — relojes en razón √Lr = "+fmt(Math.sqrt(D.Lr),1):"Re_p = Re_m exige V_m enorme → impracticable",14,H-28,okc);},
- readouts:(s,D)=>[["Escala L_r","1:"+D.Lr,""],["V_r (p/m)",fmt(D.Vp/D.Vm,2),"info"],["Q_r (p/m)",fmt(D.Qr,0),"warn"],["T_r (p/m)",fmt(S=>0,0)&&fmt(s.S.crit==="fr"?Math.sqrt(D.Lr):D.Tr,2),""],["Q prototipo",fmt(D.Qp,1)+" m³/s","ok"],["Q modelo",fmt(D.Qm*1000,2)+" L/s","ok"],["Fr p / m",fmt(D.FrP,2)+" / "+fmt(D.FrM,2),Math.abs(D.FrP-D.FrM)<.02?"ok":"bad"],["ν requerida Fr+Re",D.nuReq.toExponential(1)+" m²/s","bad"]],
+ readouts:(s,D)=>[["Escala L_r","1:"+D.Lr,""],["V_r (p/m)",fmt(D.Vp/D.Vm,2),"info"],["Q_r (p/m)",fmt(D.Qr,0),"warn"],["T_r (p/m)",fmt(S=>0,0)&&fmt(s.S.crit==="fr"?Math.sqrt(D.Lr):D.Tr,2),""],["Q prototipo (b=10 m)",fmt(D.Qp,1)+" m³/s","ok"],["Q modelo",fmt(D.Qm*1000,2)+" L/s","ok"],["Fr p / m",fmt(D.FrP,2)+" / "+fmt(D.FrM,2),Math.abs(D.FrP-D.FrM)<.02?"ok":"bad"],["ν requerida Fr+Re",D.nuReq.toExponential(1)+" m²/s","bad"]],
  badge:(s,D)=>s.S.crit==="re"?["REYNOLDS: V_m = "+fmt(D.Vm,0)+" m/s — irreal",PAL.mg]:null});
 /* ================================================================
    HERO · campo de flujo animado
