@@ -1857,3 +1857,196 @@ h4 {
     grid-template-columns: 1fr;
   }
 }
+
+/* Galería dinámica del curso */
+.curso-mosaic {
+  margin-top: 1.5rem;
+}
+
+.curso-mosaic__stage {
+  position: relative;
+}
+
+.curso-mosaic__frame {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--brand-deep);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.curso-mosaic__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.92) contrast(1.02);
+  transition: opacity 0.35s ease;
+}
+
+.curso-mosaic__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 3rem 1.15rem 1rem;
+  color: #fff;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  background: linear-gradient(180deg, transparent, rgba(7, 47, 56, 0.86));
+}
+
+.curso-mosaic__count {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  font-variant-numeric: tabular-nums;
+}
+
+.curso-mosaic__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  transform: translateY(-50%);
+  color: var(--text);
+  background: rgba(247, 244, 238, 0.9);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.curso-mosaic__arrow:hover {
+  background: var(--surface);
+  border-color: var(--line-strong);
+}
+
+.curso-mosaic__arrow--prev {
+  left: 12px;
+}
+
+.curso-mosaic__arrow--next {
+  right: 12px;
+}
+
+.curso-mosaic__rail {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 0 0 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scroll-snap-type: x proximity;
+}
+
+.curso-mosaic__thumb {
+  flex: 0 0 104px;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  appearance: none;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  cursor: pointer;
+  opacity: 0.66;
+  scroll-snap-align: start;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.curso-mosaic__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.curso-mosaic__thumb:hover {
+  opacity: 0.9;
+}
+
+.curso-mosaic__thumb[aria-pressed="true"] {
+  opacity: 1;
+  border-color: var(--sand);
+  box-shadow: inset 0 0 0 1px var(--sand);
+}
+
+.curso-mosaic__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+.curso-mosaic__note {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-mute);
+}
+
+.curso-mosaic__pause {
+  padding: 0.35rem 0.8rem;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.curso-mosaic__pause:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+@media (max-width: 760px) {
+  .curso-mosaic__frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .curso-mosaic__thumb {
+    flex-basis: 84px;
+  }
+
+  .curso-mosaic__arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+  }
+
+  .curso-mosaic__arrow--prev {
+    left: 8px;
+  }
+
+  .curso-mosaic__arrow--next {
+    right: 8px;
+  }
+
+  .curso-mosaic__caption {
+    font-size: 0.84rem;
+    padding: 2.5rem 0.9rem 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curso-mosaic__img,
+  .curso-mosaic__thumb {
+    transition: none;
+  }
+}

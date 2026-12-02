@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="site.webmanifest">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/styles.css?v=21">
+  <link rel="stylesheet" href="assets/css/styles.css?v=22">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
   <meta property="og:site_name" content="Hidráulica digital">
@@ -259,59 +259,107 @@
       <p class="lead">Tablero, ejercicios y discusión: escenas de los cursos y talleres de física de fluidos e hidráulica.</p>
     </div>
 
-    <figure class="teaching-hero">
-      <img src="assets/img/docencia-hero.jpg" alt="Estudiantes y profesor durante una clase de hidráulica en el aula." width="1600" height="900" loading="lazy">
-      <figcaption>Clase de hidráulica. Universidad del Cauca.</figcaption>
-    </figure>
+    <div class="curso-mosaic" data-curso-mosaic>
+      <div class="curso-mosaic__stage">
+        <figure class="curso-mosaic__frame">
+          <img class="curso-mosaic__img" data-curso-img src="assets/img/docencia-hero.jpg" alt="Estudiantes y profesor durante una clase de hidráulica en el aula." width="1600" height="900">
+          <figcaption class="curso-mosaic__caption">
+            <span class="curso-mosaic__count" data-curso-count>01 / 16</span>
+            <span data-curso-caption>Clase de hidráulica. Universidad del Cauca.</span>
+          </figcaption>
+        </figure>
+        <button class="curso-mosaic__arrow curso-mosaic__arrow--prev" type="button" data-curso-prev aria-label="Imagen anterior">&#8592;</button>
+        <button class="curso-mosaic__arrow curso-mosaic__arrow--next" type="button" data-curso-next aria-label="Imagen siguiente">&#8594;</button>
+      </div>
 
-    <div class="teaching-gallery">
-      <figure>
-        <img src="assets/img/docencia-clase-01.jpg" alt="Tablero con el análisis de presiones en un punto y un tanque." width="1200" height="900" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/img/docencia-clase-02.jpg" alt="Aula con tablero y pantalla, preparada para una clase de hidráulica." width="1200" height="900" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/img/docencia-clase-03.jpg" alt="Tablero con la ecuación de continuidad y un manómetro diferencial." width="1200" height="900" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/img/docencia-clase-04.jpg" alt="Tablero con el tensor de esfuerzos de un fluido newtoniano." width="1200" height="900" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/img/docencia-clase-05.jpg" alt="Tablero con la ecuación de conservación de cantidad de movimiento." width="1200" height="900" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/img/docencia-clase-06.jpg" alt="Tablero con el desarrollo de las ecuaciones de cantidad de movimiento." width="1200" height="900" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/img/docencia-clase-07.jpg" alt="Tablero con ecuaciones de cantidad de movimiento y esfuerzos." width="1200" height="900" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/img/docencia-clase-08.jpg" alt="El profesor y un grupo de estudiantes en el aula." width="1200" height="900" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/img/docencia-clase-09.jpg" alt="Tablero con ecuaciones de energía y pérdidas." width="1200" height="900" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/img/docencia-clase-11.jpg" alt="El profesor en un pasillo de la universidad." width="900" height="1200" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/img/docencia-clase-12.jpg" alt="Tablero con el principio de Arquímedes y fuerzas sobre un cuerpo." width="1200" height="900" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/img/docencia-clase-13.jpg" alt="Aula con pantalla y tablero antes de la clase." width="1200" height="900" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/img/docencia-clase-14.jpg" alt="El profesor junto al tablero." width="900" height="1200" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/img/docencia-clase-15.jpg" alt="Tablero con fuerzas y análisis dimensional." width="1200" height="900" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/img/docencia-clase-16.jpg" alt="Tablero con viscosidad y números adimensionales." width="1200" height="900" loading="lazy">
-      </figure>
+      <div class="curso-mosaic__rail" role="list" aria-label="Miniaturas de la clase">
+        <button class="curso-mosaic__thumb" type="button" data-curso-thumb
+                data-src="assets/img/docencia-hero.jpg" data-alt="Estudiantes y profesor durante una clase de hidráulica en el aula." data-caption="Clase de hidráulica. Universidad del Cauca."
+                aria-label="Ver imagen 1: Clase de hidráulica. Universidad del Cauca." aria-pressed="true">
+          <img src="assets/img/docencia-hero.jpg" alt="" width="320" height="240" loading="lazy">
+        </button>
+        <button class="curso-mosaic__thumb" type="button" data-curso-thumb
+                data-src="assets/img/docencia-clase-01.jpg" data-alt="Tablero con el análisis de presiones en un punto y un tanque." data-caption="Análisis de presiones en un punto y en un tanque."
+                aria-label="Ver imagen 2: Análisis de presiones en un punto y en un tanque." aria-pressed="false">
+          <img src="assets/img/docencia-clase-01.jpg" alt="" width="320" height="240" loading="lazy">
+        </button>
+        <button class="curso-mosaic__thumb" type="button" data-curso-thumb
+                data-src="assets/img/docencia-clase-02.jpg" data-alt="Aula con tablero y pantalla, preparada para una clase de hidráulica." data-caption="Aula preparada para la clase."
+                aria-label="Ver imagen 3: Aula preparada para la clase." aria-pressed="false">
+          <img src="assets/img/docencia-clase-02.jpg" alt="" width="320" height="240" loading="lazy">
+        </button>
+        <button class="curso-mosaic__thumb" type="button" data-curso-thumb
+                data-src="assets/img/docencia-clase-03.jpg" data-alt="Tablero con la ecuación de continuidad y un manómetro diferencial." data-caption="Ecuación de continuidad y manómetro diferencial."
+                aria-label="Ver imagen 4: Ecuación de continuidad y manómetro diferencial." aria-pressed="false">
+          <img src="assets/img/docencia-clase-03.jpg" alt="" width="320" height="240" loading="lazy">
+        </button>
+        <button class="curso-mosaic__thumb" type="button" data-curso-thumb
+                data-src="assets/img/docencia-clase-04.jpg" data-alt="Tablero con el tensor de esfuerzos de un fluido newtoniano." data-caption="Tensor de esfuerzos de un fluido newtoniano."
+                aria-label="Ver imagen 5: Tensor de esfuerzos de un fluido newtoniano." aria-pressed="false">
+          <img src="assets/img/docencia-clase-04.jpg" alt="" width="320" height="240" loading="lazy">
+        </button>
+        <button class="curso-mosaic__thumb" type="button" data-curso-thumb
+                data-src="assets/img/docencia-clase-05.jpg" data-alt="Tablero con la ecuación de conservación de cantidad de movimiento." data-caption="Conservación de cantidad de movimiento."
+                aria-label="Ver imagen 6: Conservación de cantidad de movimiento." aria-pressed="false">
+          <img src="assets/img/docencia-clase-05.jpg" alt="" width="320" height="240" loading="lazy">
+        </button>
+        <button class="curso-mosaic__thumb" type="button" data-curso-thumb
+                data-src="assets/img/docencia-clase-06.jpg" data-alt="Tablero con el desarrollo de las ecuaciones de cantidad de movimiento." data-caption="Desarrollo de las ecuaciones de cantidad de movimiento."
+                aria-label="Ver imagen 7: Desarrollo de las ecuaciones de cantidad de movimiento." aria-pressed="false">
+          <img src="assets/img/docencia-clase-06.jpg" alt="" width="320" height="240" loading="lazy">
+        </button>
+        <button class="curso-mosaic__thumb" type="button" data-curso-thumb
+                data-src="assets/img/docencia-clase-07.jpg" data-alt="Tablero con ecuaciones de cantidad de movimiento y esfuerzos." data-caption="Cantidad de movimiento y esfuerzos."
+                aria-label="Ver imagen 8: Cantidad de movimiento y esfuerzos." aria-pressed="false">
+          <img src="assets/img/docencia-clase-07.jpg" alt="" width="320" height="240" loading="lazy">
+        </button>
+        <button class="curso-mosaic__thumb" type="button" data-curso-thumb
+                data-src="assets/img/docencia-clase-08.jpg" data-alt="El profesor y un grupo de estudiantes en el aula." data-caption="Profesor y estudiantes en el aula."
+                aria-label="Ver imagen 9: Profesor y estudiantes en el aula." aria-pressed="false">
+          <img src="assets/img/docencia-clase-08.jpg" alt="" width="320" height="240" loading="lazy">
+        </button>
+        <button class="curso-mosaic__thumb" type="button" data-curso-thumb
+                data-src="assets/img/docencia-clase-09.jpg" data-alt="Tablero con ecuaciones de energía y pérdidas." data-caption="Ecuaciones de energía y pérdidas."
+                aria-label="Ver imagen 10: Ecuaciones de energía y pérdidas." aria-pressed="false">
+          <img src="assets/img/docencia-clase-09.jpg" alt="" width="320" height="240" loading="lazy">
+        </button>
+        <button class="curso-mosaic__thumb" type="button" data-curso-thumb
+                data-src="assets/img/docencia-clase-11.jpg" data-alt="El profesor en un pasillo de la universidad." data-caption="El profesor en el campus."
+                aria-label="Ver imagen 11: El profesor en el campus." aria-pressed="false">
+          <img src="assets/img/docencia-clase-11.jpg" alt="" width="320" height="240" loading="lazy">
+        </button>
+        <button class="curso-mosaic__thumb" type="button" data-curso-thumb
+                data-src="assets/img/docencia-clase-12.jpg" data-alt="Tablero con el principio de Arquímedes y fuerzas sobre un cuerpo." data-caption="Principio de Arquímedes y fuerzas sobre un cuerpo."
+                aria-label="Ver imagen 12: Principio de Arquímedes y fuerzas sobre un cuerpo." aria-pressed="false">
+          <img src="assets/img/docencia-clase-12.jpg" alt="" width="320" height="240" loading="lazy">
+        </button>
+        <button class="curso-mosaic__thumb" type="button" data-curso-thumb
+                data-src="assets/img/docencia-clase-13.jpg" data-alt="Aula con pantalla y tablero antes de la clase." data-caption="El aula antes de la clase."
+                aria-label="Ver imagen 13: El aula antes de la clase." aria-pressed="false">
+          <img src="assets/img/docencia-clase-13.jpg" alt="" width="320" height="240" loading="lazy">
+        </button>
+        <button class="curso-mosaic__thumb" type="button" data-curso-thumb
+                data-src="assets/img/docencia-clase-14.jpg" data-alt="El profesor junto al tablero." data-caption="El profesor junto al tablero."
+                aria-label="Ver imagen 14: El profesor junto al tablero." aria-pressed="false">
+          <img src="assets/img/docencia-clase-14.jpg" alt="" width="320" height="240" loading="lazy">
+        </button>
+        <button class="curso-mosaic__thumb" type="button" data-curso-thumb
+                data-src="assets/img/docencia-clase-15.jpg" data-alt="Tablero con fuerzas y análisis dimensional." data-caption="Fuerzas y análisis dimensional."
+                aria-label="Ver imagen 15: Fuerzas y análisis dimensional." aria-pressed="false">
+          <img src="assets/img/docencia-clase-15.jpg" alt="" width="320" height="240" loading="lazy">
+        </button>
+        <button class="curso-mosaic__thumb" type="button" data-curso-thumb
+                data-src="assets/img/docencia-clase-16.jpg" data-alt="Tablero con viscosidad y números adimensionales." data-caption="Viscosidad y números adimensionales."
+                aria-label="Ver imagen 16: Viscosidad y números adimensionales." aria-pressed="false">
+          <img src="assets/img/docencia-clase-16.jpg" alt="" width="320" height="240" loading="lazy">
+        </button>
+      </div>
+
+      <div class="curso-mosaic__bar">
+        <p class="curso-mosaic__note">Fotografías de clases y talleres. Universidad del Cauca.</p>
+        <button class="curso-mosaic__pause" type="button" data-curso-pause aria-pressed="false">Pausar</button>
+      </div>
     </div>
-    <p class="small muted mt-2">Fotografías de clases y talleres. Universidad del Cauca.</p>
   </div>
 </section>
 
@@ -422,6 +470,7 @@
 </footer>
 
 <script src="assets/js/main.js?v=5" defer></script>
+<script src="assets/js/curso-mosaic.js?v=1" defer></script>
 <script src="assets/js/ambient.js?v=1" defer></script>
 </body>
 </html>
