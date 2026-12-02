@@ -680,8 +680,8 @@ select{cursor:pointer}
           <div class="lab-stage"><svg id="l5svg" viewBox="0 0 640 330" role="img" aria-label="Perfil longitudinal del canal con líneas normal y crítica"></svg></div>
           <div class="lab-panel">
             <div class="ctrl"><label for="l5slope">Tipo de pendiente</label><select id="l5slope"><option value="mild" selected>Suave (M)</option><option value="steep">Fuerte (S)</option><option value="critical">Crítica (C)</option><option value="horizontal">Horizontal (H)</option><option value="adverse">Adversa (A)</option></select></div>
-            <div class="ctrl"><label for="l5yn">Tirante normal y<sub>n</sub> <b><span id="l5ynv">1.60</span> m</b></label><input id="l5yn" type="range" min="0.2" max="3" step="0.05" value="1.6"></div>
-            <div class="ctrl"><label for="l5yc">Tirante crítico y<sub>c</sub> <b><span id="l5ycv">0.90</span> m</b></label><input id="l5yc" type="range" min="0.2" max="3" step="0.05" value="0.9"></div>
+            <div class="ctrl"><label for="l5yn">Tirante normal yn <b><span id="l5ynv">1.60</span> m</b></label><input id="l5yn" type="range" min="0.2" max="3" step="0.05" value="1.6"></div>
+            <div class="ctrl"><label for="l5yc">Tirante crítico yc <b><span id="l5ycv">0.90</span> m</b></label><input id="l5yc" type="range" min="0.2" max="3" step="0.05" value="0.9"></div>
             <div class="ctrl"><label for="l5y">Tirante y <b><span id="l5yv">2.20</span> m</b></label><input id="l5y" type="range" min="0.1" max="4" step="0.05" value="2.2"></div>
             <div class="readouts" id="l5out"></div>
             <div class="verdict" id="l5v"></div>
@@ -926,7 +926,7 @@ select{cursor:pointer}
             <div class="ctrl"><label for="l10D">Diámetro D <b><span id="l10Dv">0.400</span> m</b></label><input id="l10D" type="range" min="0.05" max="1.2" step="0.01" value="0.4"></div>
             <div class="ctrl"><label for="l10e">Espesor e <b><span id="l10ev">8.0</span> mm</b></label><input id="l10e" type="range" min="1" max="30" step="0.5" value="8"></div>
             <div class="ctrl"><label for="l10V">Velocidad inicial V₀ <b><span id="l10Vv">1.50</span> m/s</b></label><input id="l10V" type="range" min="0.2" max="5" step="0.05" value="1.5"></div>
-            <div class="ctrl"><label for="l10tc">Tiempo de cierre t<sub>c</sub> <b><span id="l10tcv">5.0</span> s</b></label><input id="l10tc" type="range" min="0.2" max="60" step="0.1" value="5"></div>
+            <div class="ctrl"><label for="l10tc">Tiempo de cierre tc <b><span id="l10tcv">5.0</span> s</b></label><input id="l10tc" type="range" min="0.2" max="60" step="0.1" value="5"></div>
             <div class="readouts" id="l10out"></div>
             <div class="verdict" id="l10v"></div>
           </div>
@@ -1658,7 +1658,7 @@ function lab5(){
   $('l5v').textContent=desc;
   var L=44,R=604,T=40,B=292, bedL=232, drop=(slope==='mild')?26:(slope==='steep')?70:(slope==='critical')?46:0;
   if(slope==='adverse') drop=-28;
-  var scl=30;
+  var scl=Math.min(170/Math.max(y,yn,yc,1.5),55);
   var bedY=function(x){ return bedL - drop*(x-L)/(R-L); };
   var sv=defs(c);
   sv+='<rect x="0" y="0" width="640" height="330" fill="none"/>';
