@@ -11,9 +11,11 @@
   var pause = root.querySelector("[data-curso-pause]");
   var prev = root.querySelector("[data-curso-prev]");
   var next = root.querySelector("[data-curso-next]");
+  var rail = root.querySelector(".curso-mosaic__rail");
   var index = 0;
   var timer = null;
   var userPaused = false;
+  var isVisible = !("IntersectionObserver" in window);
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function total() {
@@ -36,10 +38,20 @@
       thumb.setAttribute("aria-pressed", n === index ? "true" : "false");
     });
 
+    scrollRailToActive();
+  }
+
+  function scrollRailToActive() {
+    if (!rail) return;
     var active = slides[index];
-    if (active && active.scrollIntoView) {
-      active.scrollIntoView({ block: "nearest", inline: "center", behavior: reduceMotion ? "auto" : "smooth" });
-    }
+    if (!active) return;
+    var railRect = rail.getBoundingClientRect();
+    var activeRect = active.getBoundingClientRect();
+    var target = rail.scrollLeft + (activeRect.left - railRect.left) - (rail.clientWidth - activeRect.width) / 2;
+    rail.scrollTo({
+      left: Math.max(0, target),
+      behavior: reduceMotion ? "auto" : "smooth"
+    });
   }
 
   function stop() {
@@ -51,7 +63,7 @@
 
   function start() {
     stop();
-    if (userPaused || reduceMotion || document.hidden) return;
+    if (userPaused || reduceMotion || document.hidden || !isVisible) return;
     timer = window.setInterval(function () {
       render(index + 1);
     }, 6500);
@@ -103,5 +115,16 @@
 
   render(0);
   setPauseLabel();
-  start();
+
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        isVisible = entry.isIntersecting;
+        if (isVisible && !userPaused) start(); else stop();
+      });
+    }, { threshold: 0.15 });
+    observer.observe(root);
+  } else {
+    start();
+  }
 })();
