@@ -1666,7 +1666,7 @@ function lab5(){
   $('l5v').textContent=desc;
   var L=44,R=604,T=40,B=292, bedL=232, drop=(slope==='mild')?26:(slope==='steep')?70:(slope==='critical')?46:0;
   if(slope==='adverse') drop=-28;
-  var scl=Math.min(170/Math.max(y,yn,yc,1.5),55);
+  var scl=Math.min(220/Math.max(y,yn,yc,1.5),80);
   var bedY=function(x){ return bedL - drop*(x-L)/(R-L); };
   var sv=defs(c);
   sv+='<rect x="0" y="0" width="640" height="330" fill="none"/>';
@@ -1715,7 +1715,7 @@ function lab6(){
   $('l6v').textContent=Fr1>1?('Resalto '+jumpType(Fr1).toLowerCase()+' para Fr₁ = '+f(Fr1,2)+'. El cuenco debe resistir la turbulencia y tener al menos '+f(L,1)+' m de longitud.'):'Con Fr₁ ≤ 1 no hay resalto: el flujo ya es subcrítico y no puede pasar a supercrítico disipando energía.';
   var bed=278, s=Math.min(170/Math.max(y2||y1,1), 26), s2=Math.min(s,120/y1);
   s=Math.min(s2, 120/Math.max(y1,0.1));
-  var scl=Math.min(150/Math.max(y2,y1,0.2), 24);
+  var scl=Math.min(230/Math.max(y2||y1,y1,0.2), 170);
   var xj=300, xf=430;
   var sv=defs(c)+'<rect x="0" y="0" width="640" height="330" fill="none"/>';
   sv+=line(40,bed,600,bed,c.ink2,3);
@@ -1749,7 +1749,7 @@ function lab7(){
   $('l7out').innerHTML=ro('Caudal Q',f(Q,3)+' m³/s')+ro('Tirante y₂',f(y2,3)+' m')+ro('Velocidad V₂',f(V2,2)+' m/s')+ro('Froude Fr₂',f(Fr2,2))+ro('Conjugado y₃',f(y3,3)+' m')+ro('Abertura a',f(a,2)+' m')+ro('y₂ / a',f(y2/a,2))+ro('Energía E₁',f(y1+Math.pow(Q/(b*y1),2)/(2*G),3)+' m');
   $('l7v').className='verdict '+(y3>y1*0.9?'bad':'');
   $('l7v').textContent='Para que el resalto quede al pie de la compuerta, el nivel aguas abajo debe ser al menos '+f(y3,2)+' m. Si es menor, el resalto se barre aguas abajo; si es mucho mayor, la compuerta queda sumergida.';
-  var bed=280, scl=Math.min(150/Math.max(y1,0.3),24);
+  var bed=280, scl=Math.min(230/Math.max(y1,y3,0.5),160);
   var y1p=y1*scl, y2p=Math.max(y2*scl,3), y3p=Math.max(y3*scl,4);
   var xg=250, xj=390;
   var sv=defs(c)+'<rect x="0" y="0" width="640" height="330" fill="none"/>';
