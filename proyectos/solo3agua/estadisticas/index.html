@@ -2,6 +2,10 @@
 <html lang="es">
   <head>
     <base href="../">
+    <script>
+      (function(){try{var t=localStorage.getItem("tema");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();
+    </script>
+
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./ozone-icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,9 +17,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <script type="module" crossorigin src="./assets/index-BHzqvPws.js?v=2"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-D4JwrSCM.css">
-    <link rel="stylesheet" href="./assets/theme.css?v=2">
+    <link rel="stylesheet" href="./assets/theme.css?v=3">
   </head>
   <body>
     <div id="root"></div>
-  </body>
+    <script src="./assets/theme-toggle.js?v=1"></script>
+</body>
 </html>
