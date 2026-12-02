@@ -87,6 +87,12 @@ img{max-width:100%;height:auto}
   .brand small{display:none}
   .site-return{font-size:11.5px;padding:5px 10px}
 }
+@media(max-width:400px){
+  .site-nav{gap:7px}
+  .brand b{font-size:15px}
+  .brand svg{width:26px;height:26px}
+  .site-return{font-size:10.5px;padding:5px 8px}
+}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;padding:calc(var(--nav-h) + 64px) clamp(16px,4vw,40px) 56px;overflow:hidden;
@@ -1900,7 +1906,7 @@ function lab11(){
   var P=RHO*G*(Qop/1000)*Hsys/1000;
   $('l11out').innerHTML=ro('Configuración',mode==='one'?'Una bomba':(mode==='serie'?'Dos en serie':'Dos en paralelo'))+ro('Caudal Q',f(Qop,1)+' L/s')+ro('Altura H',f(Hsys,1)+' m')+ro('Altura de cierre',f(H0eq,1)+' m')+ro('Curva del sistema','Δz + rQ²')+ro('Potencia hidráulica',f(P,2)+' kW')+ro('Relación Q/Q₁',f(Qop/(Math.sqrt(Math.max(0,(H0-dz)/(a+r)))||1),2));
   $('l11v').textContent=mode==='one'?'Una bomba opera en la intersección de su curva con la del sistema. Si el punto cae lejos del máximo de eficiencia, conviene ajustar la válvula o recortar el impulsor.':(mode==='serie'?'En serie se duplica la altura a igual caudal: útil para vencer desniveles grandes.':'En paralelo se duplica el caudal a igual altura, pero el sistema también sube su pérdida: el caudal no se duplica exactamente.');
-  var Qmax=Math.max(Qop*1.6,10), Hmax=Math.max(H0eq*1.15,dz*1.3,10);
+  var Qmax=Math.max(Qop*1.6,10), Hmax=Math.max(H0eq,dz+r*Qmax*Qmax,10)*1.08;
   var Lm=58,R=610,T=32,B=284;
   var X=function(q){ return Lm+(q/Qmax)*(R-Lm); };
   var Y=function(h){ return B-(h/Hmax)*(B-T); };
