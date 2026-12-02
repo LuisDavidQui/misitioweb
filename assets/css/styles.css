@@ -1441,6 +1441,13 @@ h4 {
   color: var(--text-mute);
 }
 
+
+.figure--sim img {
+  aspect-ratio: 16 / 10;
+  object-position: top center;
+  background: #fffdf9;
+}
+
 @media (max-width: 560px) {
   .hero__portrait img {
     height: 260px;
