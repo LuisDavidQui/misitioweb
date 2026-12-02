@@ -191,21 +191,21 @@
           :class="activeTab === 'direct_step' ? 'bg-site-ink text-white shadow-sm font-bold' : 'text-slate-600 hover:bg-slate-100 font-medium'"
           class="px-4 py-2 rounded-xl text-xs sm:text-sm transition flex items-center space-x-2 whitespace-nowrap"
         >
-          <span>🔬 Simulador de Perfiles (Paso Directo)</span>
+          <span>Simulador de perfiles (paso directo)</span>
         </button>
         <button 
           @click="activeTab = 'graphical_int'"
           :class="activeTab === 'graphical_int' ? 'bg-site-ink text-white shadow-sm font-bold' : 'text-slate-600 hover:bg-slate-100 font-medium'"
           class="px-4 py-2 rounded-xl text-xs sm:text-sm transition flex items-center space-x-2 whitespace-nowrap"
         >
-          <span>📈 Integración Gráfica F(y)</span>
+          <span>Integración gráfica F(y)</span>
         </button>
         <button 
           @click="activeTab = 'theory'"
           :class="activeTab === 'theory' ? 'bg-site-ink text-white shadow-sm font-bold' : 'text-slate-600 hover:bg-slate-100 font-medium'"
           class="px-4 py-2 rounded-xl text-xs sm:text-sm transition flex items-center space-x-2 whitespace-nowrap"
         >
-          <span>📚 Fundamento Teórico & Derivación Matemática</span>
+          <span>Fundamento teórico y derivación</span>
         </button>
       </div>
     </nav>
@@ -227,7 +227,7 @@
             <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
               <div class="flex items-center justify-between pb-2 border-b border-slate-100">
                 <h2 class="text-xs font-bold uppercase tracking-wider text-site-ink flex items-center space-x-1.5">
-                  <span>🎚️ Matriz de los 15 Perfiles</span>
+                  <span>Matriz de los 15 perfiles</span>
                 </h2>
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-site-ink font-mono">
                   5x3
@@ -386,7 +386,7 @@
                 @click="applyPresetAndCalculate"
                 class="w-full py-2.5 px-3 bg-site-ink hover:bg-site-blue text-amber-300 font-bold rounded-xl text-xs transition active:scale-95 shadow-sm flex items-center justify-center space-x-1.5"
               >
-                <span>▶ Cargar y Calcular Perfil {{ activeProfile.code }}</span>
+                <span>Cargar y calcular perfil {{ activeProfile.code }}</span>
               </button>
             </div>
 
@@ -399,7 +399,7 @@
             <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
               <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-2 border-b border-slate-100 gap-2">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-site-ink flex items-center space-x-2">
-                  <span>⚙️ Parámetros Hidráulicos del Canal Rectangular</span>
+                  <span>Parámetros hidráulicos del canal rectangular</span>
                 </h3>
                 <div class="flex items-center space-x-2 text-xs">
                   <span class="text-slate-500">Caudal unitario q:</span>
@@ -495,13 +495,13 @@
                     @click="calculateProfile"
                     class="px-3.5 py-1.5 bg-site-ink hover:bg-site-blue text-amber-300 font-bold rounded-xl text-xs transition active:scale-95 shadow-sm"
                   >
-                    ▶ Recalcular Perfil
+                    Recalcular perfil
                   </button>
                   <button 
                     @click="clearCanvas"
                     class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs transition border border-slate-200"
                   >
-                    ✕ Limpiar
+                    Limpiar
                   </button>
                 </div>
 
@@ -512,14 +512,14 @@
                     :class="viewMode === 'depth' ? 'bg-white text-site-ink font-bold shadow-sm' : 'text-slate-600 hover:text-slate-900'"
                     class="px-3 py-1 rounded-lg transition flex items-center space-x-1"
                   >
-                    <span>📊 Vista Tirante y(x)</span>
+                    <span>Vista tirante y(x)</span>
                   </button>
                   <button 
                     @click="viewMode = 'elev'; drawTramoCanvas()"
                     :class="viewMode === 'elev' ? 'bg-white text-site-ink font-bold shadow-sm' : 'text-slate-600 hover:text-slate-900'"
                     class="px-3 py-1 rounded-lg transition flex items-center space-x-1"
                   >
-                    <span>📐 Vista Cota Real z(x) + y(x)</span>
+                    <span>Vista cota real z(x) + y(x)</span>
                   </button>
                 </div>
               </div>
@@ -557,7 +557,7 @@
             <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
               <div class="flex items-center justify-between pb-2 border-b border-slate-100">
                 <h4 class="text-xs font-bold uppercase tracking-wider text-site-ink flex items-center space-x-2">
-                  <span>📋 Tabla de Cálculo por Paso Directo (Marcha Directa)</span>
+                  <span>Tabla de cálculo por paso directo</span>
                 </h4>
                 <span class="text-[11px] text-slate-500 font-mono">{{ profileRows.length }} secciones calculadas</span>
               </div>
@@ -626,7 +626,7 @@
 
           <!-- Formulation Callout -->
           <div class="p-3 bg-amber-50/70 border border-amber-200 rounded-xl text-xs text-amber-950 flex items-start space-x-3">
-            <span class="text-xl">📐</span>
+            
             <div>
               <strong class="block font-bold">Fundamento del Método de Integración Gráfica:</strong>
               <span>
@@ -673,7 +673,7 @@
               @click="calcGrafica"
               class="px-4 py-2 bg-site-ink hover:bg-site-blue text-amber-300 font-bold rounded-xl text-xs transition active:scale-95 shadow-sm"
             >
-              ▶ Integrar y Graficar Curva F(y)
+              Integrar y graficar curva F(y)
             </button>
             <span class="text-xs text-slate-600 font-mono">
               Longitud Integrada Δx = <strong class="text-site-ink text-sm">{{ graficaDeltaX.toFixed(2) }} m</strong>
@@ -921,13 +921,13 @@
             <!-- Notes on Flow Behavior -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
               <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-xs text-emerald-950">
-                <strong class="block font-bold text-emerald-900 mb-1">🌊 Perfiles de Flujo Retardado / Curvas de Remanso (\(dy/dx > 0\)):</strong>
+                <strong class="block font-bold text-emerald-900 mb-1"> Perfiles de Flujo Retardado / Curvas de Remanso (\(dy/dx > 0\)):</strong>
                 <p>
                   El tirante aumenta en la dirección del flujo (\(M1, S1, C1, M3, S3, C3, H3, A3\)). El agua desacelera y acumula energía potencial, típicamente al aproximarse a un obstáculo (vertedero, compuerta o embalse).
                 </p>
               </div>
               <div class="p-3 bg-blue-50 rounded-xl border border-blue-200 text-xs text-blue-950">
-                <strong class="block font-bold text-site-ink mb-1">⚡ Perfiles de Flujo Acelerado / Desagüe / Colapso gravitacional (\(dy/dx < 0\)):</strong>
+                <strong class="block font-bold text-site-ink mb-1"> Perfiles de Flujo Acelerado / Desagüe / Colapso gravitacional (\(dy/dx < 0\)):</strong>
                 <p>
                   El tirante disminuye en la dirección del flujo (\(M2, S2, H2, A2\)). El agua acelera y gana energía cinética, como ocurre al aproximarse a una caída libre (brink) o a un cambio hacia una pendiente más empinada.
                 </p>
@@ -1205,8 +1205,8 @@
           const prof = activeProfile.value;
           if (prof.code === 'C2') return '⚖️';
           if (prof.isSpecial) return '⚠️';
-          if (prof.dsign.includes('>')) return '🌊';
-          return '⚡';
+          if (prof.dsign.includes('>')) return '';
+          return '';
         });
 
         const behaviorBadgeClass = computed(() => {
