@@ -1710,7 +1710,7 @@ function lab6(){
   var y2, V2=0, Fr2=0, dE=0, L=0, eta=0, E1=y1+V1*V1/(2*G), E2=E1, P=0;
   if(Fr1>1){ y2=(y1/2)*(Math.sqrt(1+8*Fr1*Fr1)-1); V2=q/y2; Fr2=V2/Math.sqrt(G*y2);
     dE=Math.pow(y2-y1,3)/(4*y1*y2); E2=E1-dE; L=6.9*(y2-y1); eta=100*E2/E1; P=RHO*G*Q*dE/1000; }
-  $('l6out').innerHTML=ro('Froude Fr₁',f(Fr1,2))+ro('Tirante y₂',f(y2,3)+' m')+ro('Froude Fr₂',f(Fr2,2))+ro('Pérdida ΔE',f(dE,3)+' m')+ro('Energía E₁',f(E1,3)+' m')+ro('Energía E₂',f(E2,3)+' m')+ro('Eficiencia η',f(eta,1)+' %')+ro('Longitud L',f(L,2)+' m')+ro('Caudal Q',f(Q,2)+' m³/s')+ro('Potencia disipada',f(P,1)+' kW');
+  $('l6out').innerHTML=ro('Froude Fr₁',f(Fr1,2))+ro('Tirante y₂',f(y2,3)+' m')+ro('Froude Fr₂',f(Fr2,2))+ro('Pérdida ΔE',f(dE,3)+' m')+ro('Energía E₁',f(E1,3)+' m')+ro('Energía E₂',f(E2,3)+' m')+ro('Eficiencia',f(eta,1)+' %')+ro('Longitud L',f(L,2)+' m')+ro('Caudal Q',f(Q,2)+' m³/s')+ro('Potencia disipada',f(P,1)+' kW');
   $('l6v').className='verdict '+(Fr1>1?(Fr1>9?'bad':'good'):'bad');
   $('l6v').textContent=Fr1>1?('Resalto '+jumpType(Fr1).toLowerCase()+' para Fr₁ = '+f(Fr1,2)+'. El cuenco debe resistir la turbulencia y tener al menos '+f(L,1)+' m de longitud.'):'Con Fr₁ ≤ 1 no hay resalto: el flujo ya es subcrítico y no puede pasar a supercrítico disipando energía.';
   var bed=278, s=Math.min(170/Math.max(y2||y1,1), 26), s2=Math.min(s,120/y1);
