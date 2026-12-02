@@ -1653,7 +1653,7 @@ function lab5(){
   if(slope==='steep' && yn>yc) name='revisar: con y_n > y_c la pendiente es suave, no fuerte';
   var num = (slope==='horizontal')?-1:(slope==='adverse')?-1:(y>yn?1:-1);
   var den = (1-Fr*Fr);
-  var sign = num/den>0?'crece aguas abajo':'decrece aguas abajo';
+  var sign = num/den>0?'crece':'decrece';
   $('l5out').innerHTML=ro('Perfil',name)+ro('Zona',zone)+ro('Froude',f(Fr,2))+ro('y / y<sub>n</sub>',f(y/yn,2))+ro('y / y<sub>c</sub>',f(y/yc,2))+ro('dy/dx',sign);
   $('l5v').textContent=desc;
   var L=44,R=604,T=40,B=292, bedL=232, drop=(slope==='mild')?26:(slope==='steep')?70:(slope==='critical')?46:0;
@@ -1677,9 +1677,9 @@ function lab5(){
   sv+=polyline(cn,c.red,1.5,'4 4');
   var fill=wp.concat([[R,bedY(R)],[L,bedY(L)]]);
   sv+=poly(fill,c.blue+'3a',c.blue,2);
-  sv+=txt(wp[wp.length-1][0]-4,wp[wp.length-1][1]-8,'superficie',c.blue,9.5,'end');
-  sv+=txt(R-2,wn[wn.length-1][1]-6,'NDL',c.green,9.5,'end');
-  sv+=txt(R-2,cn[cn.length-1][1]-6,'CDL',c.red,9.5,'end');
+  sv+=txt(L+6,wp[0][1]-8,'superficie',c.blue,9.5);
+  sv+=txt(L+6,wn[0][1]-6,'NDL',c.green,9.5);
+  sv+=txt(L+6,cn[0][1]-6,'CDL',c.red,9.5);
   sv+=arrow(70,306,150,306,c.mute,1.2);
   sv+=txt(156,309,'sentido del flujo',c.mute,9.5);
   $('l5svg').innerHTML=sv;
