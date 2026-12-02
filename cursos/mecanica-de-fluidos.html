@@ -1950,7 +1950,7 @@ requestAnimationFrame(loop);
    LAB 01 · VISCOSÍMETRO DE COUETTE
 ================================================================ */
 Lab("lab-couette",{title:"Viscosímetro de Couette — la ley de Newton de la viscosidad",acc:PAL.cy,h:330,
- sub:"Arrastra la placa superior: el perfil lineal, τ y F responden al instante. Ley (1.1).",
+ sub:"Mueve U o cambia el fluido: el perfil lineal, τ y F responden al instante. Ley (1.1).",
  def:{U:.6,h:2,mu:.02,A:.5,N:140,fluid:"sae",perfil:true,vect:true},
  controls:[
   {t:"select",k:"fluid",l:"Fluido (presets)",opts:[["agua","Agua"],["sae","Aceite SAE 30"],["gli","Glicerina"],["hg","Mercurio"],["aire","Aire"],["custom","Personalizado"]],set:(S,v)=>{if(FLUIDS[v]){S.mu=FLUIDS[v].mu;}}},
@@ -2758,7 +2758,7 @@ Lab("lab-model",{title:"Semejanza: aliviadero modelo ↔ prototipo",acc:PAL.mg,h
   {t:"range",k:"spd",l:"Velocidad de animación",min:.3,max:2.5,step:.05,u:"×"},
   {t:"toggle",k:"labels",l:"Etiquetas y relojes"},
   {t:"btn",l:"⏱ Sincronizar relojes",fn:s=>{s.aux.tp=0;s.aux.tm=0;s.p=[];s.pm=[];}}],
- compute:S=>{const Lr=S.Lr,nuP=nuWater(20),nuM=FLUIDS[S.fm].mu/FLUIDS[S.fm].rho;
+ compute:S=>{const Lr=S.Lr,nuP=nuWater(20),nuM=S.fm==="agua"?nuWater(20):FLUIDS[S.fm].mu/FLUIDS[S.fm].rho;
   const Hm=S.Hp/Lr,Vp=Math.sqrt(2*G*S.Hp);
   const qp=1.705*Math.pow(S.Hp,1.5);
   let Vm,Qr,Tr,FrEq,ReP,ReM,nuReq;
