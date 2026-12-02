@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visor Molecular 3D</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background: transparent; font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; overflow-y: auto; }
+  .sci-content { padding: 16px 16px 20px; }
+  .sci-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 16px 0; }
+  .sci-section-title { font-size: 11px; font-weight: 800; color: #22d3ee; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .sci-section-title::before { content: ''; display: inline-block; width: 3px; height: 14px; background: #22d3ee; border-radius: 2px; }
+  .sci-text { font-size: 11px; color: #94a3b8; line-height: 1.7; text-align: justify; margin-bottom: 12px; }
+  .sci-text strong { color: #e2e8f0; font-weight: 700; }
+  .sci-text em { color: #22d3ee; font-style: normal; font-weight: 600; }
+  .sci-detail { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .sci-detail-title { font-size: 10px; font-weight: 800; color: #e2e8f0; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .sci-detail-title .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .sci-detail p { font-size: 10px; color: #94a3b8; line-height: 1.65; text-align: justify; }
+  .sci-detail p strong { color: #e2e8f0; }
+  .sci-table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); margin: 12px 0; }
+  .sci-table { width: 100%; border-collapse: collapse; font-size: 10px; }
+  .sci-table th { background: rgba(255,255,255,0.04); color: #94a3b8; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 8px 10px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .sci-table th:first-child { text-align: left; }
+  .sci-table td { padding: 6px 10px; color: #cbd5e1; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.04); font-family: 'SF Mono', monospace; font-size: 9px; }
+  .sci-table td:first-child { text-align: left; color: #94a3b8; font-weight: 600; font-family: inherit; }
+  .sci-table td:last-child { color: #22d3ee; font-weight: 700; }
+  .sci-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .sci-table tr:nth-child(even) td { background: rgba(255,255,255,0.01); }
+  canvas { display:block; width:100%; height:200px; }
+  .mol-wrap { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:8px; }
+  .mol-card { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:8px; display:flex; flex-direction:column; align-items:center; }
+  .mol-label { font-size:12px; font-weight:700; color:#e2e8f0; text-align:center; margin:4px 0 2px; }
+  .mol-sub { font-size:10px; color:#94a3b8; text-align:center; margin-bottom:4px; }
+  .ctrl-row { display:flex; align-items:center; gap:10px; padding:4px 12px; font-size:11px; color:#94a3b8; }
+  .ctrl-row input[type=range] { flex:1; accent-color:#22d3ee; }
+  .legend { display:flex; flex-wrap:wrap; gap:10px; padding:4px 12px 8px; font-size:10px; color:#94a3b8; }
+  .leg-item { display:flex; align-items:center; gap:5px; }
+  .leg-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+</style>
+</head>
+<body>
+
+<div class="mol-wrap">
+  <div class="mol-card">
+    <canvas id="c1" width="200" height="200"></canvas>
+    <div class="mol-label">O átomo</div>
+    <div class="mol-sub">2 pares libres · radical</div>
+  </div>
+  <div class="mol-card">
+    <canvas id="c2" width="200" height="200"></canvas>
+    <div class="mol-label">O₂ diatómico</div>
+    <div class="mol-sub">enlace σ+π · lineal</div>
+  </div>
+  <div class="mol-card">
+    <canvas id="c3" width="200" height="200"></canvas>
+    <div class="mol-label">O₃ ozono</div>
+    <div class="mol-sub">sp² · angular · resonancia π</div>
+  </div>
+</div>
+
+<div class="ctrl-row">
+  <span>Velocidad</span>
+  <input type="range" id="spd" min="0.2" max="3" step="0.1" value="1">
+  <span id="spd-out" style="min-width:28px">1.0×</span>
+</div>
+
+<div class="legend">
+  <div class="leg-item"><div class="leg-dot" style="background:#3B8BD4"></div>átomo O (núcleo)</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#EF9F27; opacity:0.7"></div>par libre (lóbulo sp²)</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#5DCAA5; opacity:0.5"></div>orbital π deslocalizado</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#888780"></div>enlace σ (eje internuclear)</div>
+</div>
+
+<div class="sci-content">
+  <hr class="sci-divider">
+
+  <div class="sci-section-title">Definiciones Esenciales</div>
+
+  <!-- Definition Cards Grid -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px;">
+
+    <!-- Oxígeno -->
+    <div style="background:rgba(239,68,68,0.06); border:1px solid rgba(239,68,68,0.2); border-radius:14px; padding:14px; position:relative; overflow:hidden;">
+      <div style="position:absolute; top:8px; right:10px; background:rgba(239,68,68,0.15); border-radius:20px; padding:2px 8px; font-size:8px; font-weight:800; letter-spacing:0.05em; color:#f87171;">Z = 8</div>
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+        <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="rgba(239,68,68,0.15)" stroke="#f87171" stroke-width="1.5"/><text x="14" y="14" text-anchor="middle" dominant-baseline="central" fill="#f87171" font-weight="800" font-size="12">O</text></svg>
+        <div>
+          <div style="font-size:11px; font-weight:800; color:#fca5a5; text-transform:uppercase; letter-spacing:0.03em;">Oxígeno (O)</div>
+          <div style="font-size:8px; color:#94a3b8;">Elemento Atómico</div>
+        </div>
+      </div>
+      <p style="font-size:10px; color:#94a3b8; line-height:1.65; text-align:justify;">Elemento químico de número atómico 8, no metálico, con configuración electrónica <span style="color:#f87171; font-weight:600;">1s² 2s² 2p⁴</span> — le faltan 2 electrones para completar su octeto, lo que lo hace extremadamente reactivo.</p>
+    </div>
+
+    <!-- Oxigenación -->
+    <div style="background:rgba(56,189,248,0.06); border:1px solid rgba(56,189,248,0.2); border-radius:14px; padding:14px; position:relative; overflow:hidden;">
+      <div style="position:absolute; top:8px; right:10px; background:rgba(56,189,248,0.15); border-radius:20px; padding:2px 8px; font-size:8px; font-weight:800; letter-spacing:0.05em; color:#38bdf8;">PROCESO</div>
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+        <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="rgba(56,189,248,0.15)" stroke="#38bdf8" stroke-width="1.5"/><path d="M10 14h8M14 10v8" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/></svg>
+        <div>
+          <div style="font-size:11px; font-weight:800; color:#7dd3fc; text-transform:uppercase; letter-spacing:0.03em;">Oxigenación</div>
+          <div style="font-size:8px; color:#94a3b8;">Incorporar O₂</div>
+        </div>
+      </div>
+      <p style="font-size:10px; color:#94a3b8; line-height:1.65; text-align:justify;">Proceso de incorporar oxígeno a una sustancia, tejido o sistema. La sangre se <span style="color:#38bdf8; font-weight:600;">oxigena en los pulmones</span> al intercambiar CO₂ por O₂ en los alvéolos pulmonares.</p>
+    </div>
+
+    <!-- Oxidación -->
+    <div style="background:rgba(251,191,36,0.06); border:1px solid rgba(251,191,36,0.2); border-radius:14px; padding:14px; position:relative; overflow:hidden;">
+      <div style="position:absolute; top:8px; right:10px; background:rgba(251,191,36,0.15); border-radius:20px; padding:2px 8px; font-size:8px; font-weight:800; letter-spacing:0.05em; color:#fbbf24;">REDOX</div>
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+        <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="rgba(251,191,36,0.15)" stroke="#fbbf24" stroke-width="1.5"/><path d="M14 8l4 6h-3v6h-2v-6h-3z" fill="#fbbf24"/></svg>
+        <div>
+          <div style="font-size:11px; font-weight:800; color:#fde68a; text-transform:uppercase; letter-spacing:0.03em;">Oxidación</div>
+          <div style="font-size:8px; color:#94a3b8;">Pérdida de e⁻</div>
+        </div>
+      </div>
+      <p style="font-size:10px; color:#94a3b8; line-height:1.65; text-align:justify;"><span style="color:#fbbf24; font-weight:600;">Pérdida de electrones</span> por parte de una especie química, siendo el oxígeno el agente oxidante más común en la naturaleza. Es una semirreacción del par redox.</p>
+    </div>
+
+    <!-- O₂ diatómico -->
+    <div style="background:rgba(96,165,250,0.06); border:1px solid rgba(96,165,250,0.2); border-radius:14px; padding:14px; position:relative; overflow:hidden;">
+      <div style="position:absolute; top:8px; right:10px; background:rgba(96,165,250,0.15); border-radius:20px; padding:2px 8px; font-size:8px; font-weight:800; letter-spacing:0.05em; color:#60a5fa;">σ + π</div>
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+        <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="10" cy="14" r="7" fill="rgba(96,165,250,0.2)" stroke="#60a5fa" stroke-width="1.2"/><circle cx="18" cy="14" r="7" fill="rgba(96,165,250,0.2)" stroke="#60a5fa" stroke-width="1.2"/><line x1="10" y1="14" x2="18" y2="14" stroke="#60a5fa" stroke-width="2"/></svg>
+        <div>
+          <div style="font-size:11px; font-weight:800; color:#93c5fd; text-transform:uppercase; letter-spacing:0.03em;">O₂ Diatómico</div>
+          <div style="font-size:8px; color:#94a3b8;">Paramagnético</div>
+        </div>
+      </div>
+      <p style="font-size:10px; color:#94a3b8; line-height:1.65; text-align:justify;">Forma estable del oxígeno: dos átomos con <span style="color:#60a5fa; font-weight:600;">doble enlace covalente (σ + π)</span>, con 2 electrones desapareados que le confieren carácter paramagnético. Espines ↑↑.</p>
+    </div>
+
+  </div>
+
+  <!-- O₃ Ozono full width -->
+  <div style="background:rgba(34,211,238,0.06); border:1px solid rgba(34,211,238,0.25); border-radius:14px; padding:16px; margin-bottom:16px; position:relative; overflow:hidden;">
+    <div style="position:absolute; top:10px; right:12px; background:rgba(34,211,238,0.15); border-radius:20px; padding:2px 10px; font-size:8px; font-weight:800; letter-spacing:0.05em; color:#22d3ee;">RESONANCIA π</div>
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+      <svg width="36" height="36" viewBox="0 0 36 36"><circle cx="10" cy="24" r="7" fill="rgba(34,211,238,0.15)" stroke="#22d3ee" stroke-width="1.2"/><circle cx="18" cy="10" r="7" fill="rgba(52,211,153,0.2)" stroke="#34d399" stroke-width="1.5"/><circle cx="26" cy="24" r="7" fill="rgba(34,211,238,0.15)" stroke="#22d3ee" stroke-width="1.2"/><line x1="13" y1="20" x2="16" y2="14" stroke="#94a3b8" stroke-width="1.5"/><line x1="23" y1="20" x2="20" y2="14" stroke="#94a3b8" stroke-width="1.5"/><text x="18" y="11" text-anchor="middle" dominant-baseline="central" fill="#34d399" font-weight="800" font-size="7">O*</text></svg>
+      <div>
+        <div style="font-size:12px; font-weight:800; color:#67e8f9; text-transform:uppercase; letter-spacing:0.03em;">O₃ Ozono</div>
+        <div style="font-size:9px; color:#94a3b8;">Trimolecular · sp² · Angular 116.8° · Momento dipolar 0.53 D</div>
+      </div>
+    </div>
+    <p style="font-size:10px; color:#94a3b8; line-height:1.7; text-align:justify;">Molécula formada por tres átomos de oxígeno, inestable, de color azul pálido y olor pungente. Su geometría es <span style="color:#22d3ee; font-weight:600;">angular</span>: el átomo central tiene hibridación <span style="color:#34d399; font-weight:600;">sp²</span>, con un ángulo de enlace de <span style="color:#22d3ee; font-weight:600;">116.8°</span>. Posee un sistema de <span style="color:#a78bfa; font-weight:600;">resonancia deslocalizada</span> — el electrón desapareado se distribuye sobre los tres átomos mediante un orbital π molecular extendido. Molécula en forma de boomerang, con el átomo central ligeramente más positivo y los extremos más negativos (momento dipolar <span style="color:#22d3ee; font-weight:600;">0.53 D</span>). Los enlaces O–O tienen longitud intermedia (<span style="color:#22d3ee; font-weight:600;">127.2 pm</span>), evidencia directa de la resonancia.</p>
+  </div>
+
+  <!-- Relationship Diagram -->
+  <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:14px; padding:12px; margin-bottom:16px;">
+    <div style="font-size:9px; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:8px; text-align:center;">Mapa de Relaciones</div>
+    <svg width="100%" viewBox="0 0 500 120" style="display:block;">
+      <defs>
+        <marker id="arr-blue" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#60a5fa"/></marker>
+        <marker id="arr-cyan" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#22d3ee"/></marker>
+        <marker id="arr-purple" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#a78bfa"/></marker>
+        <marker id="arr-sky" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#38bdf8"/></marker>
+        <marker id="arr-amber" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#fbbf24"/></marker>
+      </defs>
+      <circle cx="90" cy="60" r="24" fill="rgba(239,68,68,0.12)" stroke="#f87171" stroke-width="1.5"/>
+      <text x="90" y="56" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="800">O</text>
+      <text x="90" y="68" text-anchor="middle" fill="#94a3b8" font-size="7">Átomo</text>
+      <line x1="114" y1="50" x2="170" y2="35" stroke="#60a5fa" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/>
+      <text x="142" y="36" text-anchor="middle" fill="#60a5fa" font-size="7" font-weight="600">enlace</text>
+      <line x1="114" y1="70" x2="170" y2="85" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr-cyan)"/>
+      <text x="140" y="86" text-anchor="middle" fill="#22d3ee" font-size="7" font-weight="600">+UV</text>
+      <circle cx="200" cy="30" r="22" fill="rgba(96,165,250,0.12)" stroke="#60a5fa" stroke-width="1.5"/>
+      <text x="200" y="27" text-anchor="middle" fill="#93c5fd" font-size="10" font-weight="800">O₂</text>
+      <text x="200" y="38" text-anchor="middle" fill="#94a3b8" font-size="6">Diatómico</text>
+      <circle cx="200" cy="90" r="22" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="1.5"/>
+      <text x="200" y="87" text-anchor="middle" fill="#67e8f9" font-size="10" font-weight="800">O₃</text>
+      <text x="200" y="98" text-anchor="middle" fill="#94a3b8" font-size="6">Ozono</text>
+      <line x1="210" y1="52" x2="210" y2="68" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+      <text x="230" y="63" text-anchor="start" fill="#a78bfa" font-size="7" font-weight="600">Chapman</text>
+      <rect x="290" y="10" width="85" height="40" rx="10" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="1"/>
+      <text x="332" y="27" text-anchor="middle" fill="#7dd3fc" font-size="8" font-weight="800">OXIGENACIÓN</text>
+      <text x="332" y="38" text-anchor="middle" fill="#94a3b8" font-size="6">Incorporar O₂</text>
+      <line x1="222" y1="28" x2="290" y2="28" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arr-sky)"/>
+      <rect x="290" y="70" width="85" height="40" rx="10" fill="rgba(251,191,36,0.08)" stroke="#fbbf24" stroke-width="1"/>
+      <text x="332" y="87" text-anchor="middle" fill="#fde68a" font-size="8" font-weight="800">OXIDACIÓN</text>
+      <text x="332" y="98" text-anchor="middle" fill="#94a3b8" font-size="6">Pérdida de e⁻</text>
+      <line x1="222" y1="90" x2="290" y2="90" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arr-amber)"/>
+      <rect x="400" y="45" width="95" height="34" rx="10" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="1"/>
+      <text x="447" y="59" text-anchor="middle" fill="#22d3ee" font-size="7" font-weight="800">⚡ POTENCIA</text>
+      <text x="447" y="70" text-anchor="middle" fill="#22d3ee" font-size="7" font-weight="800">OXIDANTE</text>
+      <line x1="375" y1="90" x2="400" y2="66" stroke="#22d3ee" stroke-width="1" stroke-dasharray="3,3"/>
+    </svg>
+  </div>
+
+  <hr class="sci-divider">
+
+  <div class="sci-section-title">Tabla Comparativa — Especies Moleculares</div>
+
+  <div class="sci-table-wrap">
+    <table class="sci-table">
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th style="color:#f87171">O</th>
+          <th style="color:#60a5fa">O₂</th>
+          <th style="color:#22d3ee">O₃</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Fórmula</td><td>O</td><td>O₂</td><td>O₃</td></tr>
+        <tr><td>Nombre</td><td>Oxígeno atómico</td><td>Oxígeno molecular</td><td>Ozono</td></tr>
+        <tr><td>Geometría</td><td>Esférica (átomo)</td><td>Lineal</td><td>Angular (116.8°)</td></tr>
+        <tr><td>Hibridación central</td><td>—</td><td>sp</td><td>sp²</td></tr>
+        <tr><td>Enlace O–O (pm)</td><td>—</td><td>121 (doble)</td><td>127.2 (resonancia)</td></tr>
+        <tr><td>e⁻ desapareados</td><td>2</td><td>2 (paramagnético)</td><td>0 (diamagnético)</td></tr>
+        <tr><td>Momento dipolar</td><td>0</td><td>0</td><td>0.53 D</td></tr>
+        <tr><td>Estabilidad</td><td>μs (radical)</td><td>Estable</td><td>Inestable (t½ ≈ 20 min)</td></tr>
+        <tr><td>Potencial redox (V)</td><td>+2.42</td><td>+1.23</td><td>+2.07</td></tr>
+        <tr><td>Color</td><td>—</td><td>Incoloro</td><td>Azul pálido</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="sci-divider">
+
+  <div class="sci-section-title">Detalles del Visor Molecular</div>
+
+  <p class="sci-text">El visor muestra las tres especies en rotación continua sobre el eje vertical. Algunos detalles a observar:</p>
+
+  <!-- O Átomo — Rose -->
+  <div style="background:rgba(239,68,68,0.05); border:1px solid rgba(239,68,68,0.2); border-left:3px solid #f87171; border-radius:12px; padding:12px 14px; margin-bottom:10px;">
+    <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+      <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="rgba(239,68,68,0.2)" stroke="#f87171" stroke-width="1.5"/><text x="10" y="10" text-anchor="middle" dominant-baseline="central" fill="#f87171" font-weight="800" font-size="8">O</text></svg>
+      <div style="font-size:10px; font-weight:800; color:#fca5a5; text-transform:uppercase; letter-spacing:0.05em;">O Átomo</div>
+      <div style="margin-left:auto; font-size:7px; font-weight:700; color:#f87171; background:rgba(239,68,68,0.1); padding:2px 6px; border-radius:6px;">RADICAL</div>
+    </div>
+    <p style="font-size:10px; color:#94a3b8; line-height:1.65; text-align:justify;">Los dos lóbulos naranjas representan sus dos pares de <strong style="color:#fca5a5;">electrones desapareados</strong>, lo que explica su carácter de radical extremadamente reactivo — dura microsegundos en la atmósfera.</p>
+  </div>
+
+  <!-- O₂ Molecular — Blue -->
+  <div style="background:rgba(96,165,250,0.05); border:1px solid rgba(96,165,250,0.2); border-left:3px solid #60a5fa; border-radius:12px; padding:12px 14px; margin-bottom:10px;">
+    <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+      <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="7" cy="10" r="5" fill="rgba(96,165,250,0.2)" stroke="#60a5fa" stroke-width="1"/><circle cx="13" cy="10" r="5" fill="rgba(96,165,250,0.2)" stroke="#60a5fa" stroke-width="1"/><line x1="7" y1="10" x2="13" y2="10" stroke="#60a5fa" stroke-width="1.5"/></svg>
+      <div style="font-size:10px; font-weight:800; color:#93c5fd; text-transform:uppercase; letter-spacing:0.05em;">O₂ Molecular</div>
+      <div style="margin-left:auto; font-size:7px; font-weight:700; color:#60a5fa; background:rgba(96,165,250,0.1); padding:2px 6px; border-radius:6px;">↑↑ PARAMAGNÉTICO</div>
+    </div>
+    <p style="font-size:10px; color:#94a3b8; line-height:1.65; text-align:justify;">El enlace central grueso es el <strong style="color:#93c5fd;">σ</strong> (eje internuclear) y las dos líneas turquesas paralelas son el orbital <strong style="color:#67e8f9;">π</strong> — una nube electrónica perpendicular al eje que hace el doble enlace. Tiene dos electrones desapareados con espines paralelos (↑↑), por eso es <strong style="color:#fbbf24;">paramagnético</strong>, algo inusual para una molécula diatómica.</p>
+  </div>
+
+  <!-- O₃ Ozono — Cyan -->
+  <div style="background:rgba(34,211,238,0.05); border:1px solid rgba(34,211,238,0.25); border-left:3px solid #22d3ee; border-radius:12px; padding:12px 14px; margin-bottom:10px;">
+    <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+      <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="5" cy="15" r="4" fill="rgba(34,211,238,0.2)" stroke="#22d3ee" stroke-width="1"/><circle cx="10" cy="5" r="4.5" fill="rgba(52,211,153,0.2)" stroke="#34d399" stroke-width="1.5"/><circle cx="15" cy="15" r="4" fill="rgba(34,211,238,0.2)" stroke="#22d3ee" stroke-width="1"/><line x1="7" y1="12" x2="9" y2="8" stroke="#94a3b8" stroke-width="1"/><line x1="13" y1="12" x2="11" y2="8" stroke="#94a3b8" stroke-width="1"/></svg>
+      <div style="font-size:10px; font-weight:800; color:#67e8f9; text-transform:uppercase; letter-spacing:0.05em;">O₃ Ozono</div>
+      <div style="margin-left:auto; font-size:7px; font-weight:700; color:#22d3ee; background:rgba(34,211,238,0.1); padding:2px 6px; border-radius:6px;">π DESLOCALIZADO</div>
+    </div>
+    <p style="font-size:10px; color:#94a3b8; line-height:1.65; text-align:justify;">La nube turquesa extendida sobre los tres átomos es el orbital <strong style="color:#67e8f9;">π molecular deslocalizado</strong> — el electrón no pertenece a ningún enlace en particular sino que flota sobre toda la molécula como una campana de probabilidad. El átomo central (marcado O*) tiene hibridación <strong style="color:#34d399;">sp²</strong>, con un par libre apuntando hacia afuera en el plano y ese orbital p sin hibridar participando en el sistema π. Esta deslocalización es precisamente lo que da al ozono su <strong style="color:#f87171;">potencia oxidante</strong>: el electrón está disponible para atacar cualquier cosa que se acerque.</p>
+  </div>
+</div>
+
+<script>
+const BG = 'transparent';
+const ATOM_COL = '#3B8BD4';
+const BOND_COL = '#888780';
+const LP_COL = 'rgba(239,159,39,0.55)';
+const PI_COL = 'rgba(93,202,165,0.38)';
+const LABEL_COL = '#D3D1C7';
+
+let angle = 0;
+let angleX = 0;
+let speed = 1;
+
+document.getElementById('spd').addEventListener('input', function(){ speed = +this.value; document.getElementById('spd-out').textContent = speed.toFixed(1)+'×'; });
+
+function project(x,y,z,angY,angX,cx,cy,scale){
+  const cosY = Math.cos(angY), sinY = Math.sin(angY);
+  const cosX = Math.cos(angX), sinX = Math.sin(angX);
+  
+  // Rotation on X
+  let r1y = y * cosX - z * sinX;
+  let r1z = y * sinX + z * cosX;
+  
+  // Rotation on Y
+  let rx = x * cosY - r1z * sinY;
+  let ry = r1y;
+  let rz = x * sinY + r1z * cosY;
+
+  const fov = 5;
+  const persp = fov/(fov+rz*0.15);
+  return { px: cx + rx*scale*persp, py: cy + ry*scale*persp, z: rz, persp };
+}
+
+function drawAtom(ctx, px, py, r, color, alpha=1){
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.beginPath();
+  ctx.arc(px, py, r, 0, Math.PI*2);
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+  ctx.lineWidth = 0.8;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawLP(ctx, px, py, r){
+  ctx.save();
+  ctx.globalAlpha = 0.65;
+  ctx.beginPath();
+  ctx.arc(px, py, r, 0, Math.PI*2);
+  ctx.fillStyle = LP_COL;
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawBond(ctx, x1, y1, x2, y2, w, col, alpha=1){
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.beginPath();
+  ctx.moveTo(x1,y1);
+  ctx.lineTo(x2,y2);
+  ctx.strokeStyle = col;
+  ctx.lineWidth = w;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawLabel(ctx, text, px, py, size=11){
+  ctx.save();
+  ctx.font = `500 ${size}px sans-serif`;
+  ctx.fillStyle = LABEL_COL;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, px, py);
+  ctx.restore();
+}
+
+function drawPiCloud(ctx, pts, alpha){
+  if(pts.length < 2) return;
+  ctx.save();
+  ctx.globalAlpha = alpha * 0.45;
+  ctx.beginPath();
+  const mx = pts.reduce((s,p)=>s+p.px,0)/pts.length;
+  const my = pts.reduce((s,p)=>s+p.py,0)/pts.length;
+  for(let i=0;i<pts.length;i++){
+    const dx = pts[i].px - mx, dy = pts[i].py - my;
+    if(i===0) ctx.ellipse(mx, my, Math.abs(dx)*1.5+14, 8, Math.atan2(dy,dx), 0, Math.PI*2);
+  }
+  ctx.fillStyle = PI_COL;
+  ctx.fill();
+  ctx.restore();
+}
+
+const canvases = ['c1','c2','c3'].map(id=>document.getElementById(id));
+let ctxs;
+function resizeCanvases() {
+  ctxs = canvases.map(c => {
+    const rect = c.getBoundingClientRect();
+    c.width = rect.width * (window.devicePixelRatio || 1);
+    c.height = rect.height * (window.devicePixelRatio || 1);
+    const ctx = c.getContext('2d');
+    ctx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+    return ctx;
+  });
+}
+resizeCanvases();
+window.addEventListener('resize', resizeCanvases);
+
+function drawO(ctx, ang){
+  const w = ctx.canvas.getBoundingClientRect().width;
+  const h = ctx.canvas.getBoundingClientRect().height;
+  ctx.clearRect(0,0,w,h);
+  const cx=w/2,cy=h/2,sc=55;
+  const p = project(0,0,0,ang,angleX,cx,cy,sc);
+  const lpOffsets = [{x:0,y:-0.7,z:0},{x:0,y:0.7,z:0}];
+  lpOffsets.forEach(o=>{
+    const lp = project(o.x,o.y,o.z,ang,angleX,cx,cy,sc);
+    drawLP(ctx, lp.px, lp.py, 10);
+  });
+  drawAtom(ctx, p.px, p.py, 22, ATOM_COL);
+  drawLabel(ctx,'O',p.px,p.py,13);
+  drawLabel(ctx,'2 e⁻ desapareados',cx,h-15,10);
+}
+
+function drawO2(ctx, ang){
+  const w = ctx.canvas.getBoundingClientRect().width;
+  const h = ctx.canvas.getBoundingClientRect().height;
+  ctx.clearRect(0,0,w,h);
+  const cx=w/2,cy=h/2,sc=48;
+  const pA = project(-0.9,0,0,ang,0,cx,cy,sc);
+  const pB = project(0.9,0,0,ang,0,cx,cy,sc);
+  const atoms = [pA,pB].sort((a,b)=>a.z-b.z);
+  drawBond(ctx,pA.px,pA.py,pB.px,pB.py,5,BOND_COL,0.7);
+  const offY=6;
+  drawBond(ctx,pA.px,pA.py-offY,pB.px,pB.py-offY,2,PI_COL,0.6);
+  drawBond(ctx,pA.px,pA.py+offY,pB.px,pB.py+offY,2,PI_COL,0.6);
+  const lpA1=project(-1.6,-0.55,0,ang,0,cx,cy,sc);
+  const lpA2=project(-1.6,0.55,0,ang,0,cx,cy,sc);
+  const lpB1=project(1.6,-0.55,0,ang,0,cx,cy,sc);
+  const lpB2=project(1.6,0.55,0,ang,0,cx,cy,sc);
+  [lpA1,lpA2,lpB1,lpB2].forEach(lp=>drawLP(ctx,lp.px,lp.py,8));
+  atoms.forEach(a=>{ drawAtom(ctx,a.px,a.py,18,ATOM_COL); });
+  drawLabel(ctx,'O',pA.px,pA.py,12);
+  drawLabel(ctx,'O',pB.px,pB.py,12);
+  drawLabel(ctx,'σ+π (doble)',cx,h-15,10);
+}
+
+function drawO3(ctx, ang){
+  const w = ctx.canvas.getBoundingClientRect().width;
+  const h = ctx.canvas.getBoundingClientRect().height;
+  ctx.clearRect(0,0,w,h);
+  const cx=w/2,cy=h/2+8,sc=44;
+  const angleRad = (116.8/2) * Math.PI/180;
+  const blen = 1.0;
+  const cA = {x:0,y:0,z:0};
+  const cB = {x:-blen*Math.sin(angleRad), y:-blen*Math.cos(angleRad), z:0};
+  const cC = {x: blen*Math.sin(angleRad), y:-blen*Math.cos(angleRad), z:0};
+  const pA = project(cA.x,cA.y,cA.z,ang,0,cx,cy,sc);
+  const pB = project(cB.x,cB.y,cB.z,ang,0,cx,cy,sc);
+  const pC = project(cC.x,cC.y,cC.z,ang,0,cx,cy,sc);
+
+  drawBond(ctx,pA.px,pA.py,pB.px,pB.py,5,BOND_COL,0.7);
+  drawBond(ctx,pA.px,pA.py,pC.px,pC.py,5,BOND_COL,0.7);
+  drawPiCloud(ctx,[pB,pA,pC],0.9);
+
+  const lpA=project(cA.x,cA.y+0.65,cA.z,ang,0,cx,cy,sc);
+  const lpB1=project(cB.x-0.5,cB.y-0.3,cB.z,ang,0,cx,cy,sc);
+  const lpB2=project(cB.x+0.1,cB.y-0.6,cB.z,ang,0,cx,cy,sc);
+  const lpC1=project(cC.x+0.5,cC.y-0.3,cC.z,ang,0,cx,cy,sc);
+  const lpC2=project(cC.x-0.1,cC.y-0.6,cC.z,ang,0,cx,cy,sc);
+  [lpA,lpB1,lpB2,lpC1,lpC2].forEach(lp=>drawLP(ctx,lp.px,lp.py,8));
+
+  const order = [[pB,cB],[pA,cA],[pC,cC]].sort((a,b)=>a[0].z-b[0].z);
+  order.forEach(([p,c])=>{
+    drawAtom(ctx,p.px,p.py,17,ATOM_COL);
+    const lbl = (c===cA)? 'O*' : 'O';
+    drawLabel(ctx,lbl,p.px,p.py,11);
+  });
+  drawLabel(ctx,'sp² · π deslocalizado',cx,h-12,10);
+  drawLabel(ctx,'* átomo central',cx,h-25,9);
+}
+
+function draw(){
+  drawO(ctxs[0], angle);
+  drawO2(ctxs[1], angle);
+  drawO3(ctxs[2], angle);
+}
+
+let last = 0;
+function loop(ts){
+  const dt = Math.min((ts-last)/1000, 0.05);
+  last = ts;
+  angle += speed * 0.8 * dt;
+  angleX += speed * 0.4 * dt;
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(ts=>{ last=ts; loop(ts); });
+</script>
+</body>
+</html>

@@ -1448,6 +1448,13 @@ h4 {
   background: #fffdf9;
 }
 
+
+.figure--platform img {
+  aspect-ratio: 16 / 10;
+  object-position: top left;
+  background: #fff;
+}
+
 @media (max-width: 560px) {
   .hero__portrait img {
     height: 260px;
