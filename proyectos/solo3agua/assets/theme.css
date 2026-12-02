@@ -1,0 +1,236 @@
+/* Tema SolO3Agua · adaptado a la biblioteca visual de Hidráulica digital */
+:root {
+  --background: #f7f4ee;
+  --surface: #fffdf9;
+  --surface-2: #efe8db;
+  --primary: #14213d;
+  --accent: #b08d57;
+  --warning: #a56a1f;
+  --danger: #b3423a;
+  --border: #ddd6c8;
+  --text-primary: #14213d;
+  --text-muted: #6b6459;
+  --site-blue: #1f6fb2;
+  --site-bronze: #b08d57;
+}
+
+html, body, #root {
+  background: var(--background) !important;
+  color: var(--text-primary);
+}
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--primary) !important;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.012em;
+}
+
+::selection {
+  background: #e8dcc8;
+  color: var(--primary);
+}
+
+header {
+  background: rgba(255, 253, 249, 0.96) !important;
+  border-color: var(--border) !important;
+}
+
+aside, main {
+  background-color: transparent;
+}
+
+.bg-white,
+.bg-slate-50,
+.bg-slate-100,
+.bg-gray-50,
+.bg-gray-100 {
+  background-color: var(--surface) !important;
+}
+
+.border,
+.border-b,
+.border-t,
+.border-l,
+.border-r,
+.border-slate-100,
+.border-slate-200,
+.border-slate-300,
+.border-gray-200 {
+  border-color: var(--border) !important;
+}
+
+.rounded-lg,
+.rounded-xl,
+.rounded-2xl,
+.rounded-3xl {
+  border-radius: 3px !important;
+}
+
+.shadow,
+.shadow-sm,
+.shadow-md,
+.shadow-lg,
+.shadow-xl,
+.shadow-2xl {
+  box-shadow: none !important;
+}
+
+.text-slate-400,
+.text-slate-500,
+.text-slate-600 {
+  color: var(--text-muted) !important;
+}
+
+.text-blue-600,
+.text-blue-700,
+.text-blue-800,
+.text-cyan-500,
+.text-cyan-600 {
+  color: var(--site-blue) !important;
+}
+
+.text-emerald-500,
+.text-emerald-600,
+.text-green-500,
+.text-green-600 {
+  color: #3f6b4f !important;
+}
+
+.bg-blue-50,
+.bg-blue-100 {
+  background-color: #f0e6d6 !important;
+}
+
+.bg-blue-500,
+.bg-blue-600,
+.bg-blue-700 {
+  background-color: var(--primary) !important;
+  color: #fff !important;
+}
+
+.bg-cyan-500,
+.bg-teal-500,
+.bg-emerald-500 {
+  background-color: var(--site-bronze) !important;
+  color: #fff !important;
+}
+
+input, select, textarea {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Superficies planas: papel, tinta y bronce */
+[class*="bg-gradient-to"] {
+  background-image: none !important;
+}
+
+[class*="bg-clip-text"] {
+  background: none !important;
+  color: var(--primary) !important;
+  -webkit-text-fill-color: var(--primary) !important;
+}
+
+[class*="-webkit-text-stroke"] {
+  -webkit-text-stroke: 0 !important;
+}
+
+h1 span {
+  color: var(--primary) !important;
+  -webkit-text-fill-color: var(--primary) !important;
+  -webkit-text-stroke: 0 !important;
+}
+
+[class*="rounded-"]:not(.rounded-full) {
+  border-radius: 3px !important;
+}
+
+[class*="text-cyan-"],
+[class*="text-emerald-"],
+[class*="text-green-"],
+[class*="text-purple-"],
+[class*="text-indigo-"],
+[class*="text-pink-"],
+[class*="text-rose-"] {
+  color: var(--primary) !important;
+}
+
+[class*="text-amber-"],
+[class*="text-orange-"] {
+  color: var(--site-bronze) !important;
+}
+
+[class*="bg-cyan-50"],
+[class*="bg-blue-50"],
+[class*="bg-emerald-50"],
+[class*="bg-green-50"],
+[class*="bg-purple-50"],
+[class*="bg-indigo-50"],
+[class*="bg-amber-50"],
+[class*="bg-orange-50"],
+[class*="bg-pink-50"],
+[class*="bg-rose-50"] {
+  background-color: #f4eee2 !important;
+}
+
+.kpi-card-o3,
+.kpi-card-h2o2,
+.kpi-card-micro {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
+header svg,
+header .text-cyan-500 {
+  color: var(--site-bronze) !important;
+}
+
+.nav-item,
+.nav-item-active {
+  border-radius: 3px !important;
+}
+
+.nav-item:hover {
+  background-color: #f0e6d6 !important;
+  color: var(--primary) !important;
+}
+
+.nav-item-active {
+  background-color: #f0e6d6 !important;
+  border-color: var(--site-bronze) !important;
+  color: var(--primary) !important;
+}
+
+.btn-primary,
+.btn-accent {
+  border-radius: 3px !important;
+  background-color: var(--primary) !important;
+  color: #fff !important;
+}
+
+.btn-primary:hover,
+.btn-accent:hover {
+  background-color: #1f3358 !important;
+  box-shadow: none !important;
+}
+
+.btn-secondary {
+  border-radius: 3px !important;
+  border-color: var(--border) !important;
+  background-color: var(--surface) !important;
+  color: var(--primary) !important;
+}
+
+.card,
+.card-hover {
+  border-radius: 3px !important;
+  border-color: var(--border) !important;
+  background-color: var(--surface) !important;
+  box-shadow: none !important;
+}
