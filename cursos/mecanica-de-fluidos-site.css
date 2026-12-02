@@ -1220,7 +1220,7 @@ html[data-site-theme] .tainter-water {
 }
 
 html[data-site-theme] .tainter-volume {
-  fill: color-mix(in srgb, var(--site-accent) 16%, transparent);
+  fill: color-mix(in srgb, var(--site-accent) 26%, transparent);
   stroke: var(--site-accent);
   stroke-width: 1.2;
   stroke-dasharray: 5 4;

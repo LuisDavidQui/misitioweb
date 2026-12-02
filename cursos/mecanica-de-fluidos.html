@@ -957,7 +957,7 @@ footer ul{list-style:none} footer li{padding:3px 0;border-bottom:1px dashed rgba
 
           <line x1="470" y1="310" x2="648" y2="132" class="tainter-result"/>
           <path d="M640 138 L652 128 L644 142 Z" class="tainter-result"/>
-          <text x="466" y="344" class="tainter-result-text">la resultante pasa por C</text>
+          <text x="700" y="318" class="tainter-result-text">la resultante pasa por C</text>
 
           <!-- Volumen de presión -->
           <text x="432" y="150" class="mano-small">volumen de presión A = πR²/4</text>
@@ -2106,7 +2106,7 @@ Lab("lab-float",{title:"Flotación y estabilidad — barcaza con metacentro",acc
  compute:S=>{const rl=FLUIDS[S.liq].rho;const d=S.SG*1000/rl*S.Hc;
   const KB=d/2,BM=S.B*S.B/(12*d),GM=KB+BM-S.KG;return{d,KB,BM,GM,rl,est:GM>.02?"ESTABLE":GM<-.02?"INESTABLE":"NEUTRO"};},
  init(s){s.aux={free:true,w:0,phi:s.S.phi*Math.PI/180};},
- onchange(s){if(!s.aux.free)return;},
+ onchange(s){if(!s.aux.free)return;const t=s.S.phi*Math.PI/180;if(Math.abs(t-s.aux.phi)>1e-3){s.aux.phi=t;s.aux.w=0;}},
  update(s,dt){const D=s.D();if(!s.aux.free){s.aux.phi=s.S.phi*Math.PI/180;return;}
   const phi=s.aux.phi,tan=Math.tan(clamp(phi,-1.2,1.2));
   const GZ=Math.sin(phi)*(D.GM+.5*D.BM*tan*tan);
