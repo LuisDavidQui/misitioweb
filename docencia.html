@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="site.webmanifest">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/styles.css?v=22">
+  <link rel="stylesheet" href="assets/css/styles.css?v=23">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
   <meta property="og:site_name" content="Hidráulica digital">
@@ -137,22 +137,34 @@
     </div>
 
     <div class="grid grid--3">
-      <article class="card">
+      <article class="card course-card" id="fisica-de-fluidos">
         <span class="card__icon"><svg aria-hidden="true"><use href="#i-wave"></use></svg></span>
         <h3>Física de fluidos</h3>
         <p>Hidrostática, cinemática, conservación de masa y energía, cantidad de movimiento y análisis dimensional. El curso insiste en el significado físico de cada ecuación.</p>
+        <ul class="chips" aria-label="Conceptos de Física de fluidos">
+          <li>Viscosidad</li><li>Presión</li><li>Bernoulli</li><li>Reynolds</li><li>Cantidad de movimiento</li>
+        </ul>
+        <a class="card__link" href="recursos.html">Materiales del curso</a>
       </article>
 
-      <article class="card">
+      <article class="card course-card" id="hidraulica">
         <span class="card__icon"><svg aria-hidden="true"><use href="#i-layers"></use></svg></span>
         <h3>Hidráulica</h3>
         <p>Flujo en conductos y canales, pérdidas, bombas y redes. Se resuelven problemas con cálculo manual y con software, comparando ambos resultados.</p>
+        <ul class="chips" aria-label="Conceptos de Hidráulica">
+          <li>Pérdidas</li><li>Bombas</li><li>Canales</li><li>FGV</li><li>Vertederos</li>
+        </ul>
+        <a class="card__link" href="hidraulica-digital.html#herramientas">Herramientas del curso</a>
       </article>
 
-      <article class="card">
+      <article class="card course-card" id="laboratorios-de-hidraulica">
         <span class="card__icon"><svg aria-hidden="true"><use href="#i-flask"></use></svg></span>
         <h3>Laboratorios de hidráulica</h3>
         <p>Prácticas de medición de caudal, presión, pérdidas y perfiles de flujo. Énfasis en incertidumbre, registro de datos y presentación de resultados.</p>
+        <ul class="chips" aria-label="Conceptos de Laboratorios de hidráulica">
+          <li>Caudal</li><li>Presión</li><li>Incertidumbre</li><li>Banco de bombas</li><li>Sifón</li>
+        </ul>
+        <a class="card__link" href="plantillas/laboratorio/">Plataforma de prácticas</a>
       </article>
     </div>
     <p class="small muted mt-2">Docencia universitaria en la Universidad del Cauca, en cursos de física de fluidos, hidráulica y sus laboratorios.</p>

@@ -2050,3 +2050,159 @@ h4 {
     transition: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Conexión curricular: los tres cursos
+   -------------------------------------------------------------------------- */
+.course-band {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+}
+
+.course-band__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 1rem 3rem;
+  align-items: end;
+  margin-bottom: 1.5rem;
+}
+
+.course-band__head h2 {
+  margin-bottom: 0;
+}
+
+.course-band__head p:last-child {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.course-band__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.course-band__card {
+  --course-color: var(--bh-blue);
+  --course-ink: #0b4f9c;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 1.3rem 1.3rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--course-color);
+  border-radius: 2px;
+}
+
+.course-band__card--hydraulic {
+  --course-color: var(--bh-red);
+  --course-ink: #a51f1f;
+}
+
+.course-band__card--lab {
+  --course-color: var(--bh-yellow);
+  --course-ink: #7a5100;
+}
+
+.course-band__code {
+  margin: 0 0 0.4rem;
+  color: var(--course-ink);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.course-band__card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.1rem;
+}
+
+.course-band__card > p:not(.course-band__code) {
+  margin: 0 0 0.9rem;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.course-band__card .chips {
+  gap: 0.35rem;
+  margin: 0 0 1rem;
+}
+
+.course-band__card .chips li {
+  padding: 0.24rem 0.55rem;
+  background: transparent;
+  border-color: var(--line);
+  font-size: 0.74rem;
+}
+
+.course-band__card .card__link {
+  margin-top: auto;
+  padding-top: 0.15rem;
+  color: var(--course-ink);
+  font-size: 0.83rem;
+}
+
+.course-card {
+  scroll-margin-top: 6rem;
+}
+
+.course-card .chips {
+  margin: 0.85rem 0 0;
+}
+
+.course-card .chips li {
+  padding: 0.24rem 0.55rem;
+  font-size: 0.76rem;
+}
+
+.course-card .card__link {
+  margin-top: 1rem;
+}
+
+/* Etiquetas de curso dentro de herramientas, recursos y publicaciones */
+.tool-chips,
+.resource-chips,
+.pub-chips {
+  margin: 0.7rem 0 0.9rem;
+}
+
+.tool-chips li,
+.resource-chips li,
+.pub-chips li {
+  padding: 0.22rem 0.55rem;
+  font-size: 0.76rem;
+  background: transparent;
+}
+
+.pub-chips {
+  margin-bottom: 0;
+}
+
+@media (max-width: 860px) {
+  .course-band__head {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .course-band__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+[data-theme="dark"] .course-band__card {
+  --course-ink: #8ab4f8;
+}
+
+[data-theme="dark"] .course-band__card--hydraulic {
+  --course-ink: #ff8a80;
+}
+
+[data-theme="dark"] .course-band__card--lab {
+  --course-ink: #f2c230;
+}

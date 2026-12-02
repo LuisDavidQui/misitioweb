@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="site.webmanifest">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/styles.css?v=21">
+  <link rel="stylesheet" href="assets/css/styles.css?v=23">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
   <meta property="og:site_name" content="Hidráulica digital">
@@ -109,6 +109,7 @@
       <article class="card">
         <span class="card__icon"><svg aria-hidden="true"><use href="#i-graduation"></use></svg></span>
         <h3>Presentación del curso</h3>
+        <ul class="chips resource-chips"><li>Física de fluidos</li><li>Hidráulica</li></ul>
         <p>148 diapositivas sobre historia, principios, propiedades de los fluidos y ecuaciones básicas de la hidráulica.</p>
         <p class="mt-2"><a class="btn btn--ghost" href="presentacion.html">Ver presentación <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
       </article>
@@ -123,6 +124,7 @@
       <article class="card">
         <span class="card__icon"><svg aria-hidden="true"><use href="#i-code"></use></svg></span>
         <h3>Scripts de hidráulica</h3>
+        <ul class="chips resource-chips"><li>Hidráulica</li></ul>
         <p>Utilidades en Python para cálculos de pérdidas, análisis de redes, procesamiento de series y gráficas normalizadas.</p>
         <p class="small muted mt-2">En preparación</p>
       </article>
@@ -130,6 +132,7 @@
       <article class="card">
         <span class="card__icon"><svg aria-hidden="true"><use href="#i-flask"></use></svg></span>
         <h3>Plantillas de laboratorio</h3>
+        <ul class="chips resource-chips"><li>Laboratorios</li></ul>
         <p>Plataforma con las once prácticas del laboratorio: cálculos, tablas, gráficos y simuladores de canales, tuberías, bombas y transitorios.</p>
         <p class="mt-2"><a class="btn btn--ghost" href="plantillas/laboratorio/">Abrir plataforma <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
       </article>
@@ -137,6 +140,7 @@
       <article class="card">
         <span class="card__icon"><svg aria-hidden="true"><use href="#i-doc"></use></svg></span>
         <h3>Guías y notas técnicas</h3>
+        <ul class="chips resource-chips"><li>Hidráulica</li></ul>
         <p>Documentos breves sobre modelación, EPANET, iRIC y buenas prácticas de procesamiento de datos.</p>
         <p class="small muted mt-2">En preparación</p>
       </article>
@@ -144,6 +148,7 @@
       <article class="card">
         <span class="card__icon"><svg aria-hidden="true"><use href="#i-chart"></use></svg></span>
         <h3>Datos y casos de estudio</h3>
+        <ul class="chips resource-chips"><li>Física de fluidos</li><li>Hidráulica</li></ul>
         <p>Conjuntos de datos de ejemplo y casos resueltos para practicar sin depender de información sensible.</p>
         <p class="small muted mt-2">En preparación</p>
       </article>
@@ -170,6 +175,50 @@
     <h2>¿Necesitas un recurso que aún no está?</h2>
     <p>Si necesitas una guía o un script para un curso o un proyecto, cuéntame qué requieres.</p>
     <a class="btn btn--primary" href="contacto.html">Pedirlo <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+  </div>
+</section>
+
+<section class="section section--tight course-band" aria-labelledby="cursos-title">
+  <div class="wrap">
+    <div class="course-band__head">
+      <div>
+        <p class="eyebrow">Conexión curricular</p>
+        <h2 id="cursos-title">Tres cursos, un mismo hilo</h2>
+      </div>
+      <p>Física de fluidos, hidráulica y laboratorio comparten vocabulario y preguntas. Estas son las palabras clave que conectan este material con los cursos y con lo que hago en clase.</p>
+    </div>
+
+    <div class="course-band__grid">
+      <article class="course-band__card">
+        <p class="course-band__code">Física de fluidos</p>
+        <h3>Del fenómeno a la ecuación</h3>
+        <p>Propiedades, hidrostática, cinemática y conservación.</p>
+        <ul class="chips" aria-label="Conceptos de Física de fluidos">
+          <li>Viscosidad</li><li>Presión</li><li>Bernoulli</li><li>Reynolds</li>
+        </ul>
+        <a class="card__link" href="docencia.html#fisica-de-fluidos">Ver el curso</a>
+      </article>
+
+      <article class="course-band__card course-band__card--hydraulic">
+        <p class="course-band__code">Hidráulica</p>
+        <h3>Del cálculo al sistema</h3>
+        <p>Conductos, canales, pérdidas y máquinas hidráulicas.</p>
+        <ul class="chips" aria-label="Conceptos de Hidráulica">
+          <li>Pérdidas</li><li>Bombas</li><li>Canales</li><li>FGV</li>
+        </ul>
+        <a class="card__link" href="docencia.html#hidraulica">Ver el curso</a>
+      </article>
+
+      <article class="course-band__card course-band__card--lab">
+        <p class="course-band__code">Laboratorios</p>
+        <h3>De la medición al dato</h3>
+        <p>Caudal, presión, incertidumbre y análisis experimental.</p>
+        <ul class="chips" aria-label="Conceptos de Laboratorios de hidráulica">
+          <li>Caudal</li><li>Presión</li><li>Incertidumbre</li><li>Banco de bombas</li>
+        </ul>
+        <a class="card__link" href="docencia.html#laboratorios-de-hidraulica">Ver el curso</a>
+      </article>
+    </div>
   </div>
 </section>
 
