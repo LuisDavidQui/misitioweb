@@ -166,18 +166,6 @@ h1 span {
   color: var(--site-bronze) !important;
 }
 
-[class*="bg-cyan-50"],
-[class*="bg-blue-50"],
-[class*="bg-emerald-50"],
-[class*="bg-green-50"],
-[class*="bg-purple-50"],
-[class*="bg-indigo-50"],
-[class*="bg-amber-50"],
-[class*="bg-orange-50"],
-[class*="bg-pink-50"],
-[class*="bg-rose-50"] {
-  background-color: #f4eee2 !important;
-}
 
 .kpi-card-o3,
 .kpi-card-h2o2,
@@ -417,4 +405,29 @@ html[data-theme="dark"] [class*="bg-surface-2"] {
 
 html[data-theme="light"] [class*="text-white"] {
   color: var(--text-primary) !important;
+}
+
+/* Tintes translúcidos: en oscuro deben seguir siendo oscuros */
+html[data-theme="dark"] [class*="bg-cyan-500"],
+html[data-theme="dark"] [class*="bg-blue-500"],
+html[data-theme="dark"] [class*="bg-emerald-500"],
+html[data-theme="dark"] [class*="bg-green-500"],
+html[data-theme="dark"] [class*="bg-purple-500"],
+html[data-theme="dark"] [class*="bg-indigo-500"],
+html[data-theme="dark"] [class*="bg-amber-500"],
+html[data-theme="dark"] [class*="bg-orange-500"],
+html[data-theme="dark"] [class*="bg-pink-500"],
+html[data-theme="dark"] [class*="bg-rose-500"] {
+  background-color: rgba(20, 46, 53, 0.58) !important;
+}
+
+html[data-theme="dark"] [class*="bg-surface/"],
+html[data-theme="dark"] [class*="bg-background/"] {
+  background-color: rgba(16, 38, 44, 0.62) !important;
+}
+
+html[data-theme="dark"] table th {
+  background-color: var(--surface-2) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
 }
