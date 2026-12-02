@@ -918,61 +918,63 @@ footer ul{list-style:none} footer li{padding:3px 0;border-bottom:1px dashed rgba
         <div class="mano-scroll">
         <svg class="mano-svg tainter-svg" viewBox="0 0 920 420" role="img" aria-labelledby="tainter-svg-title tainter-svg-desc">
           <title id="tainter-svg-title">Esquema de una compuerta radial Tainter con las componentes de la fuerza hidrostática</title>
-          <desc id="tainter-svg-desc">Vista lateral de una compuerta radial de radio R, ancho b y nivel de agua H. La presión del agua produce una componente horizontal F sub H y una componente vertical F sub V. La resultante pasa por el eje C, por lo que no genera momento.</desc>
+          <desc id="tainter-svg-desc">Vista lateral de una compuerta radial de radio R y ancho b, con el agua justo al nivel del eje (H = R). La presión del agua produce una componente horizontal F sub H y una componente vertical F sub V igual al peso del cuarto de círculo sombreado. La resultante pasa por el eje C, por lo que no genera momento.</desc>
 
           <!-- Fondo y agua -->
-          <line x1="60" y1="356" x2="860" y2="356" class="tainter-floor"/>
-          <path d="M70 150 L413 150 A240 240 0 0 0 650 350 L70 350 Z" class="tainter-water"/>
-          <path d="M410 110 A240 240 0 0 0 650 350 L410 110 Z" class="tainter-volume"/>
-          <path d="M413 150 A240 240 0 0 0 650 350" class="tainter-gate"/>
+          <line x1="60" y1="370" x2="860" y2="370" class="tainter-floor"/>
+          <path d="M70 120 L420 120 A240 240 0 0 0 660 360 L70 360 Z" class="tainter-water"/>
+          <path d="M660 120 L420 120 A240 240 0 0 0 660 360 Z" class="tainter-volume"/>
+          <path d="M420 120 A240 240 0 0 0 660 360" class="tainter-gate"/>
 
           <!-- Eje y radio -->
-          <circle cx="650" cy="110" r="7" class="tainter-pivot"/>
-          <line x1="650" y1="110" x2="650" y2="350" class="tainter-radius"/>
-          <text x="666" y="102" class="mano-label">eje C</text>
-          <text x="660" y="238" class="mano-value">R</text>
+          <circle cx="660" cy="120" r="7" class="tainter-pivot"/>
+          <line x1="660" y1="120" x2="660" y2="360" class="tainter-radius"/>
+          <text x="672" y="238" class="mano-value">R</text>
+          <text x="566" y="108" class="mano-label">eje C</text>
 
           <!-- Nivel de agua -->
-          <line x1="70" y1="150" x2="413" y2="150" class="tainter-surface"/>
-          <text x="84" y="140" class="mano-small">superficie libre</text>
+          <line x1="70" y1="120" x2="420" y2="120" class="tainter-surface"/>
+          <text x="84" y="110" class="mano-small">superficie libre · H = R</text>
 
           <!-- Cota H -->
-          <line x1="360" y1="150" x2="360" y2="350" class="tainter-dim"/>
-          <line x1="354" y1="150" x2="366" y2="150" class="tainter-dim"/>
-          <line x1="354" y1="350" x2="366" y2="350" class="tainter-dim"/>
-          <text x="348" y="338" class="mano-value" text-anchor="end">H</text>
+          <line x1="380" y1="120" x2="380" y2="360" class="tainter-dim"/>
+          <line x1="374" y1="120" x2="386" y2="120" class="tainter-dim"/>
+          <line x1="374" y1="360" x2="386" y2="360" class="tainter-dim"/>
+          <text x="368" y="346" class="mano-value" text-anchor="end">H</text>
 
           <!-- Ancho b -->
-          <path d="M700 390 L790 370 M700 382 L700 398 M790 362 L790 378" class="tainter-dim"/>
-          <text x="745" y="402" class="mano-small" text-anchor="middle">b (ancho)</text>
+          <path d="M700 404 L800 384 M700 396 L700 412 M800 376 L800 392" class="tainter-dim"/>
+          <text x="750" y="416" class="mano-small" text-anchor="middle">b (ancho)</text>
 
           <!-- Fuerzas -->
-          <line x1="280" y1="250" x2="442" y2="250" class="tainter-force-h"/>
-          <path d="M434 244 L448 250 L434 256 Z" class="tainter-force-h"/>
-          <text x="290" y="238" class="tainter-force-text">F<tspan baseline-shift="sub">H</tspan> = γbH²/2</text>
+          <line x1="250" y1="280" x2="408" y2="280" class="tainter-force-h"/>
+          <path d="M400 274 L414 280 L400 286 Z" class="tainter-force-h"/>
+          <text x="252" y="268" class="tainter-force-text">F<tspan baseline-shift="sub">H</tspan> = γbH²/2</text>
 
-          <line x1="520" y1="185" x2="520" y2="292" class="tainter-force-v"/>
-          <path d="M514 284 L520 298 L526 284 Z" class="tainter-force-v"/>
-          <text x="534" y="206" class="tainter-force-text">F<tspan baseline-shift="sub">V</tspan> = γbA</text>
+          <line x1="558" y1="162" x2="558" y2="210" class="tainter-force-v"/>
+          <path d="M552 202 L558 216 L564 202 Z" class="tainter-force-v"/>
+          <text x="570" y="180" class="tainter-force-text">F<tspan baseline-shift="sub">V</tspan> = γbA</text>
 
-          <line x1="520" y1="292" x2="650" y2="110" class="tainter-result"/>
-          <text x="590" y="278" class="tainter-result-text">la resultante pasa por C</text>
+          <line x1="470" y1="310" x2="648" y2="132" class="tainter-result"/>
+          <path d="M640 138 L652 128 L644 142 Z" class="tainter-result"/>
+          <text x="466" y="326" class="tainter-result-text">la resultante pasa por C</text>
 
           <!-- Volumen de presión -->
-          <text x="432" y="194" class="mano-small">volumen de presión A</text>
+          <text x="432" y="150" class="mano-small">volumen de presión A = πR²/4</text>
+          <text x="546" y="226" class="mano-small">centroide</text>
 
           <!-- Ecuación -->
-          <rect x="704" y="64" width="190" height="92" rx="2" class="mano-equation"/>
-          <text x="720" y="90" class="mano-small">Componentes:</text>
-          <text x="720" y="116" class="mano-equation-text">F = √(F<tspan baseline-shift="sub">H</tspan>² + F<tspan baseline-shift="sub">V</tspan>²)</text>
-          <text x="720" y="140" class="mano-small">θ = atan(FV / FH)</text>
+          <rect x="700" y="178" width="200" height="92" rx="2" class="mano-equation"/>
+          <text x="716" y="204" class="mano-small">Componentes:</text>
+          <text x="716" y="230" class="mano-equation-text">F = √(F<tspan baseline-shift="sub">H</tspan>² + F<tspan baseline-shift="sub">V</tspan>²)</text>
+          <text x="716" y="254" class="mano-small">θ = atan(FV / FH)</text>
 
-          <circle cx="520" cy="292" r="4" class="tainter-point"/>
+          <circle cx="558" cy="216" r="4" class="tainter-point"/>
         </svg>
         </div>
         <p class="mano-scroll-hint">Desliza lateralmente para ver el esquema completo.</p>
 
-        <figcaption>FIG. 2.4 · Corte lateral de una compuerta radial. La superficie curva recibe presiones normales que, prolongadas, pasan por el eje C. El área sombreada representa el volumen de presión que origina la componente vertical.</figcaption>
+        <figcaption>FIG. 2.4 · Corte lateral con el agua al nivel del eje (H = R). La superficie curva recibe presiones normales que, prolongadas, pasan por el eje C. El cuarto de círculo sombreado es el volumen de presión: su peso γbA es la componente vertical, aplicada en su centroide.</figcaption>
       </figure>
 
       <div class="mano-steps">
