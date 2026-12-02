@@ -400,7 +400,7 @@ footer ul{list-style:none} footer li{padding:3px 0;border-bottom:1px dashed rgba
   .tmain p,.tmain li{color:#222}
 }
 </style>
-<link rel="stylesheet" href="mecanica-de-fluidos-site.css?v=3">
+<link rel="stylesheet" href="mecanica-de-fluidos-site.css?v=4">
 <script>
 (function () {
   try {
@@ -2360,7 +2360,7 @@ Lab("lab-pelton",{title:"Chorro sobre álabe — de la placa a la turbina Pelton
   const P=F*u,eta=P/(.5*RHO*A*Math.pow(S.V,3)),opt=S.mode==="unico"?1/3:.5;
   return{A,F,P,eta,opt,u};},
  init(s){s.p=[];s.aux={ang:0};},
- update(s,dt){const S=s.S,D=s.D();s.aux.ang+=D.u*dt*.35;
+ update(s,dt){const S=s.S,D=s.D();s.aux.ang-=D.u*dt*.35;
   const n=Math.round(S.N);
   while(s.p.length<n)s.p.push({x:Math.random()*.42,ph:0,ex:0,ey:0,t:0,vx:0,vy:0});
   if(s.p.length>n)s.p.length=n;
