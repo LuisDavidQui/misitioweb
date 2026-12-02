@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mecánica de Fluidos · Texto Guía Interactivo — Unicauca 040422</title>
-<meta name="description" content="Enciclopedia interactiva de Mecánica de Fluidos: definiciones, demostraciones, ejemplos numéricos y 16 laboratorios simuladores. Alineada al programa oficial 040422, Universidad del Cauca.">
+<meta name="description" content="Enciclopedia interactiva de Mecánica de Fluidos: definiciones, demostraciones, ejemplos numéricos y 15 laboratorios simuladores y un esquema manométrico. Alineada al programa oficial 040422, Universidad del Cauca.">
 <style>
 /* ============================================================
    SISTEMA VISUAL · "LABORATORIO DE AGUAS PROFUNDAS"
@@ -400,7 +400,7 @@ footer ul{list-style:none} footer li{padding:3px 0;border-bottom:1px dashed rgba
   .tmain p,.tmain li{color:#222}
 }
 </style>
-<link rel="stylesheet" href="mecanica-de-fluidos-site.css?v=1">
+<link rel="stylesheet" href="mecanica-de-fluidos-site.css?v=2">
 <script>
 (function () {
   try {
@@ -450,7 +450,7 @@ footer ul{list-style:none} footer li{padding:3px 0;border-bottom:1px dashed rgba
   <div class="hero-in">
     <p class="kicker stg" style="animation-delay:.05s">Universidad del Cauca · Facultad de Ingeniería Civil · Pensum 2014</p>
     <h1 class="hero-t stg" style="animation-delay:.15s">Mecánica de Fluidos:<br>una enciclopedia que se puede tocar</h1>
-    <p class="hero-lead stg" style="animation-delay:.3s">Definiciones rigurosas, demostraciones paso a paso, ejemplos numéricos resueltos y <b>16 laboratorios simuladores</b> donde cada concepto —de la presión hidrostática al resalto hidráulico— responde en vivo a tus manos. A la izquierda, <b>¿sabías que…?</b> teje la historia y los conceptos paralelos; a la derecha, <b>tips didácticos</b> que evitan los errores clásicos de examen.</p>
+    <p class="hero-lead stg" style="animation-delay:.3s">Definiciones rigurosas, demostraciones paso a paso, ejemplos numéricos resueltos y <b>15 laboratorios simuladores y un esquema manométrico</b> donde cada concepto —de la presión hidrostática al resalto hidráulico— responde en vivo a tus manos. A la izquierda, <b>¿sabías que…?</b> teje la historia y los conceptos paralelos; a la derecha, <b>tips didácticos</b> que evitan los errores clásicos de examen.</p>
     <div class="meta-chips stg" style="animation-delay:.42s">
       <span class="mchip">Código <b>040422</b></span><span class="mchip"><b>3</b> créditos</span>
       <span class="mchip"><b>64 h</b> presenciales · <b>80 h</b> independientes</span>
@@ -723,12 +723,115 @@ footer ul{list-style:none} footer li{padding:3px 0;border-bottom:1px dashed rgba
       <h4 class="reveal">Manometría: leer presiones con columnas de líquido</h4>
       <p class="reveal">Regla operativa (la «escalera manométrica»): al <b>bajar</b> por un líquido se <b>suma</b> <span class="m">γ·Δh</span>; al <b>subir</b> se resta. Se salta de rama a rama igualando presiones al mismo nivel en el mismo fluido continuo. El laboratorio implementa un manómetro en U con dos fluidos:</p>
       <div class="eqd reveal"><span>p<sub>A</sub> + γ₁ z = γ₂ h &nbsp;⟹&nbsp; h = <span class="fr"><span>p<sub>A</sub> + γ₁ z</span><span>γ₂</span></span></span><span class="eqn">(2.2)</span></div>
-      <div class="sim" id="lab-mano"></div>
+      <figure class="mano-fig" aria-labelledby="mano-title">
+        <div class="mano-fig__head">
+          <div>
+            <p class="mano-eyebrow">Lab 03 · esquema estático</p>
+            <h5 id="mano-title">Manómetro en U: dónde se equilibran las presiones</h5>
+          </div>
+          <span class="mano-badge">Sin animación</span>
+        </div>
+
+        <div class="mano-scroll">
+        <svg class="mano-svg" viewBox="0 0 920 420" role="img" aria-labelledby="mano-svg-title mano-svg-desc">
+          <title id="mano-svg-title">Esquema de un manómetro en U conectado a un tanque</title>
+          <desc id="mano-svg-desc">El tanque A se conecta por una tubería a la rama izquierda. El fluido del proceso baja una altura z hasta el fluido manométrico. La diferencia de niveles entre las dos ramas es h. La rama derecha está abierta a la atmósfera.</desc>
+          <defs>
+            <marker id="mano-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="var(--site-accent)"/>
+            </marker>
+          </defs>
+
+          <!-- Tanque A -->
+          <rect x="42" y="104" width="164" height="176" rx="2" class="mano-outline"/>
+          <rect x="50" y="158" width="148" height="114" class="mano-water"/>
+          <text x="124" y="94" class="mano-label" text-anchor="middle">Tanque A</text>
+          <text x="124" y="198" class="mano-value" text-anchor="middle">p<tspan baseline-shift="sub">A</tspan></text>
+          <text x="124" y="220" class="mano-small" text-anchor="middle">presión desconocida</text>
+
+          <!-- Tubería de conexión -->
+          <path d="M206 214 H300" class="mano-pipe"/>
+          <path d="M206 214 H300" class="mano-fluid"/>
+          <circle cx="222" cy="214" r="4" class="mano-point"/>
+          <text x="222" y="196" class="mano-label" text-anchor="middle">A</text>
+
+          <!-- Ramas del manómetro -->
+          <rect x="300" y="82" width="40" height="272" rx="3" class="mano-outline"/>
+          <rect x="540" y="54" width="40" height="300" rx="3" class="mano-outline"/>
+          <rect x="300" y="330" width="280" height="24" rx="3" class="mano-outline"/>
+
+          <!-- Fluido del proceso -->
+          <rect x="306" y="156" width="28" height="84" class="mano-water"/>
+          <path d="M206 214 H306" class="mano-fluid"/>
+
+          <!-- Fluido manométrico -->
+          <rect x="306" y="240" width="28" height="90" class="mano-mercury"/>
+          <rect x="554" y="174" width="28" height="156" class="mano-mercury"/>
+          <rect x="306" y="330" width="276" height="18" class="mano-mercury"/>
+
+          <!-- Niveles y cotas -->
+          <line x1="286" y1="240" x2="606" y2="240" class="mano-reference"/>
+          <line x1="574" y1="174" x2="620" y2="174" class="mano-reference"/>
+          <line x1="270" y1="156" x2="270" y2="240" class="mano-dim"/>
+          <line x1="264" y1="156" x2="276" y2="156" class="mano-dim"/>
+          <line x1="264" y1="240" x2="276" y2="240" class="mano-dim"/>
+          <text x="258" y="203" class="mano-value" text-anchor="end">z</text>
+          <line x1="626" y1="174" x2="626" y2="240" class="mano-dim"/>
+          <line x1="620" y1="174" x2="632" y2="174" class="mano-dim"/>
+          <line x1="620" y1="240" x2="632" y2="240" class="mano-dim"/>
+          <text x="642" y="212" class="mano-value">h</text>
+
+          <!-- Fluidos y atmósfera -->
+          <text x="284" y="148" class="mano-small" text-anchor="end">fluido del proceso</text>
+          <text x="536" y="150" class="mano-small" text-anchor="end">fluido manométrico</text>
+          <text x="560" y="36" class="mano-small" text-anchor="middle">atmósfera</text>
+          <path d="M560 44 V62" class="mano-dim"/>
+          <path d="M560 56 l-5 -7 M560 56 l5 -7" class="mano-dim"/>
+
+          <!-- Ecuación de equilibrio -->
+          <rect x="670" y="92" width="218" height="96" rx="2" class="mano-equation"/>
+          <text x="688" y="122" class="mano-small">Al bajar, se suma;</text>
+          <text x="688" y="140" class="mano-small">al subir, se resta.</text>
+          <text x="688" y="168" class="mano-equation-text">pA + γ₁z = γ₂h</text>
+
+          <text x="688" y="240" class="mano-small">punto de partida</text>
+          <text x="688" y="258" class="mano-value">A</text>
+          <text x="688" y="286" class="mano-small">misma presión en el nivel</text>
+          <text x="688" y="304" class="mano-small">de la interfaz</text>
+        </svg>
+        </div>
+        <p class="mano-scroll-hint">Desliza lateralmente para ver el esquema completo.</p>
+
+        <figcaption>FIG. 2.2 · Esquema conceptual del manómetro en U. La rama derecha está abierta a la atmósfera; el equilibrio se plantea en el nivel de la interfaz.</figcaption>
+      </figure>
+
+      <div class="mano-steps">
+        <article class="mano-step">
+          <span class="mano-step__n">01</span>
+          <h5>Ubica A y la interfaz</h5>
+          <p>Marca el punto A en la conexión del tanque y el nivel donde termina el fluido del proceso. Ese nivel es la referencia para igualar presiones.</p>
+        </article>
+        <article class="mano-step">
+          <span class="mano-step__n">02</span>
+          <h5>Recorre la escalera</h5>
+          <p>Desde A hacia la rama abierta: suma <span class="m">γ₁z</span> al bajar por el fluido del proceso y resta <span class="m">γ₂h</span> al subir por el fluido manométrico.</p>
+        </article>
+        <article class="mano-step">
+          <span class="mano-step__n">03</span>
+          <h5>Despeja y verifica</h5>
+          <p>Iguala la presión atmosférica a cero si trabajas en presión manométrica. Despeja la incógnita y comprueba unidades, signo y sentido de la deflexión.</p>
+        </article>
+      </div>
+
+      <div class="box law">
+        <div class="bk">Lectura del esquema</div>
+        <p>Si la presión en A aumenta, la interfaz de la rama izquierda <b>baja</b> y la rama derecha <b>sube</b>: la deflexión <span class="m">h</span> crece. Si el fluido manométrico es más denso, se necesita menos altura para equilibrar la misma presión.</p>
+      </div>
       <div class="box ej reveal"><div class="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg>Ejemplo numérico 2.2 · Manómetro de mercurio</div>
         <h5>Un tanque con agua conecta a un manómetro en U de mercurio (SG = 13.6). La deflexión es h = 0.40 m y el agua baja z = 0.60 m desde A hasta el mercurio. Hallar p<sub>A</sub> manométrica (γ<sub>agua</sub> = 9810 N/m³).</h5>
         <div class="datos"><span class="dato">h = 0.40 m</span><span class="dato">z = 0.60 m</span><span class="dato">γ_Hg = 13.6 × 9810 = 133 416 N/m³</span></div>
         <div class="sol"><p><span class="m">p<sub>A</sub> = γ<sub>Hg</sub>h − γ<sub>w</sub>z = 133 416(0.40) − 9810(0.60) = 53 366 − 5 886 = 47 480 Pa</span></p></div>
-        <div class="res">Resultado: <b>p<sub>A</sub> ≈ 47.5 kPa (man)</b> ≈ 148.8 kPa absolutos. Verifícalo en el laboratorio.</div>
+        <div class="res">Resultado: <b>p<sub>A</sub> ≈ 47.5 kPa (man)</b> ≈ 148.8 kPa absolutos. Compáralo con el esquema de la figura.</div>
       </div>
     </div>
     <aside class="rail-r"><div class="rail-in">
@@ -1576,11 +1679,11 @@ footer ul{list-style:none} footer li{padding:3px 0;border-bottom:1px dashed rgba
 
 <footer>
   <div class="foot-in">
-    <div><h5>Sobre este documento</h5><p>Texto guía interactivo de <b>Mecánica de Fluidos</b> para Ingeniería Civil, Universidad del Cauca. Contenido alineado al programa oficial <b>040422</b> (Pensum 2014). Los 16 laboratorios son simulaciones didácticas con modelos analíticos; para diseño real, consulta normas y bibliografía especializada.</p></div>
+    <div><h5>Sobre este documento</h5><p>Texto guía interactivo de <b>Mecánica de Fluidos</b> para Ingeniería Civil, Universidad del Cauca. Contenido alineado al programa oficial <b>040422</b> (Pensum 2014). Los 15 laboratorios son simulaciones didácticas con modelos analíticos; el laboratorio 3 es un esquema conceptual; para diseño real, consulta normas y bibliografía especializada.</p></div>
     <div><h5>Programa oficial</h5><ul><li>Créditos: 3 · Presencial: 4 h/semana</li><li>Total: 64 h presenciales + 80 h independientes</li><li>Requisito: Mecánica aplicada · Correquisito: Estática</li><li>Evaluación: pruebas escritas, participación y prácticas</li><li>Área: Básicas de Ingeniería · Obligatoria</li></ul></div>
     <div><h5>Atajos</h5><ul><li><span class="kbd">Ctrl K</span> — buscador de temas</li><li><span class="kbd">Esc</span> — cerrar buscador</li><li>⏸ ↺ ⚄ ⤓ — pausa, reinicio, aleatorio y exportar PNG en cada laboratorio</li><li>Los laboratorios se pausan solos fuera de pantalla para ahorrar batería</li></ul></div>
   </div>
-  <div class="foot-base"><span>UNICAUCA · FACULTAD DE INGENIERÍA CIVIL · DEPTO. DE HIDRÁULICA</span><span>MECÁNICA DE FLUIDOS · TEXTO GUÍA INTERACTIVO · 16 LABORATORIOS</span></div>
+  <div class="foot-base"><span>UNICAUCA · FACULTAD DE INGENIERÍA CIVIL · DEPTO. DE HIDRÁULICA</span><span>MECÁNICA DE FLUIDOS · TEXTO GUÍA INTERACTIVO · 15 SIMULADORES + ESQUEMA</span></div>
 </footer>
 
 <button id="toTop" aria-label="Volver arriba">↑</button>
@@ -1831,47 +1934,8 @@ Lab("lab-capilar",{title:"Ascenso y descenso capilar",acc:PAL.cy,h:330,
   txt(c,"σ(T) = "+fmt(D.sig*1000,1)+" mN/m",W-190,30,s.acc,11);},
  readouts:(s,D)=>[["h",fmt(D.h*1000,2)+" mm",D.h>=0?"ok":"bad"],["σ",fmt(D.sig*1000,1)+" mN/m",""],["γ",fmt(D.gam,0)+" N/m³",""],["cos θ",fmt(Math.cos(s.S.th*Math.PI/180),3),Math.cos(s.S.th*Math.PI/180)>=0?"info":"bad"]]});
 
-/* ================================================================
-   LAB 03 · MANÓMETRO EN U
-================================================================ */
-Lab("lab-mano",{title:"Manómetro en U — leyendo presiones con columnas",acc:PAL.bl,h:340,
- sub:"Ecuación (2.2): pA + γ₁z = γ₂h. Cambia fluidos y presión; las columnas buscan su equilibrio.",
- def:{pA:47.5,z:.6,f1:"agua",f2:"hg",cotas:true,anim:true},
- controls:[
-  {t:"range",k:"pA",l:"Presión en A (man)",min:-60,max:150,step:.5,u:"kPa",d:1},
-  {t:"range",k:"z",l:"Columna proceso z",min:.1,max:1.2,step:.02,u:"m"},
-  {t:"select",k:"f1",l:"Fluido del proceso",opts:[["agua","Agua"],["sae","Aceite SAE 30"],["aire","Aire"]]},
-  {t:"select",k:"f2",l:"Fluido manométrico",opts:[["hg","Mercurio (13.6)"],["agua","Agua"],["gli","Glicerina (1.26)"]]},
-  {t:"toggle",k:"cotas",l:"Mostrar cotas"},
-  {t:"toggle",k:"anim",l:"Animación de niveles"}],
- compute:S=>{const g1=FLUIDS[S.f1].gam,g2=FLUIDS[S.f2].gam;const h=(S.pA*1000+g1*S.z)/g2;return{h,g1,g2,inv:h<0};},
- init(s){s.aux.h=0;},
- update(s,dt){const D=s.D();const tgt=clamp(D.h,-.4,.9);s.aux.h=s.S.anim?lerp(s.aux.h,tgt,Math.min(1,dt*4)):tgt;},
- draw(s,D){const c=s.ctx,W=s.W,H=s.H,S=s.S;c.clearRect(0,0,W,H);grid(c,W,H);
-  const cxL=W*.42,cxR=W*.62,tw=13,yTop=H*.2,yBot=H*.8;
-  const scale=H*.42;const hv=s.aux.h;const yL=yBot-hv*scale*.5,yR=yBot+hv*scale*.5;
-  /* tanque A */ const tx=W*.1,ty=H*.28;
-  c.fillStyle=waterGrad(c,ty,ty+80,.4);c.fillRect(tx,ty+16,86,64);c.strokeStyle=PAL.bl;c.strokeRect(tx,ty,86,80);
-  chip(c,"A · "+S.pA.toFixed(1)+" kPa",tx+4,ty-26,PAL.am);
-  /* conexión */ c.strokeStyle="rgba(223,233,246,.55)";c.lineWidth=2.4;
-  c.beginPath();c.moveTo(tx+86,ty+40);c.lineTo(cxL-tw,yTop);c.stroke();
-  /* fluido proceso en rama izq */ const zpx=S.z*scale*.7;
-  c.fillStyle="rgba(63,214,246,.5)";c.fillRect(cxL-tw,yL-zpx,tw*2,zpx);
-  /* tubo U */ c.strokeStyle="rgba(223,233,246,.65)";c.lineWidth=2.6;c.beginPath();
-  c.moveTo(cxL-tw,yTop);c.lineTo(cxL-tw,yBot);c.arc((cxL+cxR)/2,yBot,(cxR-cxL)/2+tw,Math.PI,0,true);
-  c.moveTo(cxL+tw,yTop);c.lineTo(cxL+tw,yBot-8);c.moveTo(cxR-tw,yTop-14);c.lineTo(cxR-tw,yBot);c.moveTo(cxR+tw,yTop-14);c.lineTo(cxR+tw,yBot);c.stroke();
-  /* manométrico */ const mcol=S.f2==="hg"?"rgba(190,200,215,.85)":S.f2==="gli"?"rgba(167,139,250,.55)":"rgba(63,214,246,.5)";
-  c.fillStyle=mcol;c.beginPath();c.moveTo(cxL-tw,yL);c.lineTo(cxL-tw,yBot);c.arc((cxL+cxR)/2,yBot,(cxR-cxL)/2+tw,Math.PI,0,true);
-  c.lineTo(cxR+tw,yR);c.lineTo(cxR-tw,yR);c.lineTo(cxR-tw,yBot-8);c.arc((cxL+cxR)/2,yBot-8,(cxR-cxL)/2-tw,0,Math.PI,false);c.lineTo(cxL+tw,yL);c.closePath();c.fill();
-  /* atmósfera */ txt(c,"atmósfera",cxR-30,yTop-22,PAL.mut,10);
-  if(S.cotas){c.setLineDash([4,4]);c.strokeStyle=PAL.mut;c.beginPath();c.moveTo(cxL-40,yL);c.lineTo(cxR+40,yL);c.stroke();c.setLineDash([]);
-   arrow(c,cxR+34,yL,cxR+34,yR,D.inv?PAL.mg:PAL.gn,2);
-   chip(c,"h = "+fmt(D.h*100,1)+" cm",cxR+42,(yL+yR)/2-10,D.inv?PAL.mg:PAL.gn);
-   arrow(c,cxL-26,yL-zpx,cxL-26,yL,PAL.cy,1.6);txt(c,"z="+S.z.toFixed(2)+" m",cxL-32,yL-zpx/2,PAL.cy,10,"right");
-   txt(c,"misma p en este nivel (fluido continuo)",(cxL+cxR)/2-90,yL+16,PAL.mut,9.5);}
-  if(D.inv)chip(c,"¡deflexión invertida! pA insuficiente",20,H-30,PAL.mg);},
- readouts:(s,D)=>[["h",fmt(D.h*100,1)+" cm",D.inv?"bad":"ok"],["γ₁",fmt(D.g1,0)+" N/m³",""],["γ₂",fmt(D.g2,0)+" N/m³",""],["pA abs",fmt(S=>0,0)&&fmt(s.S.pA+101.3,1)+" kPa","info"]],
- badge:(s,D)=>D.inv?["DEFLEXIÓN INVERTIDA",PAL.mg]:null});
+/* LAB 03: reemplazado por el esquema estático de manometría. */
+labCount++;
 
 /* ================================================================
    LAB 04 · COMPUERTA PLANA
