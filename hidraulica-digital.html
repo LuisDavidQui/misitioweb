@@ -20,15 +20,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <style>
     .figure svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fffdf8}
+    [data-theme="dark"] .figure svg{background:var(--surface)}
     .figure figcaption{margin-top:.6rem}
-    .cartilla-preview{border:1px solid var(--line);border-radius:10px;background:#fffdf8;overflow:hidden}
-    .cartilla-preview__head{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 1rem;background:#0d3b66;color:#fff;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
-    .cartilla-preview__bar{height:6px;background:#e8e2d4}
-    .cartilla-preview__bar span{display:block;height:100%;width:35%;background:#f4a300}
-    .cartilla-preview__body{padding:1rem 1.1rem 1.2rem}
-    .cartilla-preview__body h4{margin:.15rem 0 .3rem;font-size:1.05rem}
-    .cartilla-preview__card{border:1px solid var(--line);border-radius:8px;padding:.75rem .8rem;margin-top:.8rem;background:var(--bg)}
-    .cartilla-preview__tag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#215a45;background:#eef4f1;border:1px solid #c9dbd2;border-radius:999px;padding:.15rem .5rem}
   </style>
 </head>
 <body data-accent="yellow" data-ambient="streamlines">
@@ -203,6 +196,67 @@
     <div class="split">
       <div class="prose">
         <p class="eyebrow">Herramienta 01</p>
+        <h3>Cálculo y simulación de canales</h3>
+        <ul class="chips tool-chips" aria-label="Cursos y conceptos">
+          <li>Hidráulica</li><li>Canales</li><li>Flujo gradualmente variado</li>
+        </ul>
+        <p>Calculadora de flujo permanente a superficie libre. Reúne cinco secciones, diez leyes de resistencia, tirante normal y crítico, energía específica, perfiles de flujo gradualmente variado y dimensionamiento de la sección.</p>
+        <ul>
+          <li>Secciones rectangular, trapezoidal, triangular, circular y parabólica.</li>
+          <li>Manning, Chézy, Kutter, Bazin, Strickler, Pavlovskii, Agroskin, Darcy–Weisbach y ley potencial.</li>
+          <li>Tirantes alternos y conjugados, número de Froude, alertas de llenado en tubería y comparación entre autores.</li>
+          <li>Perfil GVF por Runge–Kutta 4, gráficas y tabla de resultados exportable a CSV.</li>
+          <li>Diseño de <i>b</i>, <i>D</i>, <i>S</i> y sección hidráulicamente óptima.</li>
+        </ul>
+        <p class="small muted">Herramienta didáctica. Contrasta los resultados con el método de cálculo y las hipótesis del proyecto antes de usarlos en diseño.</p>
+        <p class="mt-2"><a class="btn btn--primary" href="herramientas/canales.html">Abrir herramienta <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
+        <p class="small muted mt-2"><a href="herramientas/canales.html" download>Descargar HTML</a> · funciona sin instalación, en unidades SI.</p>
+      </div>
+      <figure class="figure figure--sim">
+        <svg viewBox="0 0 640 400" role="img" aria-label="Esquema de un canal trapezoidal: fondo b, talud z, tirante y y pendiente de plantilla.">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="var(--line-strong)" stroke-width="1">
+            <path d="M40 80H600M40 160H600M40 240H600M40 320H600"/>
+            <path d="M120 40V360M240 40V360M360 40V360M480 40V360"/>
+          </g>
+          <text x="34" y="36" font-size="14" font-weight="700" fill="var(--text-mute)" letter-spacing="1.5">SECCIÓN TRAPEZOIDAL</text>
+          <g stroke="var(--text)" stroke-width="2.4" fill="none" stroke-linejoin="round">
+            <path d="M170 320 L390 320 M170 320 L100 180 M390 320 L460 180"/>
+          </g>
+          <path d="M120 220 L170 320 L390 320 L440 220 Z" fill="var(--brand)" opacity=".22"/>
+          <path d="M118 220 H442" stroke="var(--brand)" stroke-width="2.4" stroke-dasharray="7 5"/>
+          <g stroke="var(--text-mute)" stroke-width="1.6" fill="none" marker-start="url(#ar)" marker-end="url(#ar)">
+            <path d="M510 320V220"/>
+            <path d="M170 352H390"/>
+            <path d="M139 250 L112 213"/>
+          </g>
+          <text x="522" y="276" font-size="20" font-style="italic" fill="var(--text)">y</text>
+          <text x="272" y="376" font-size="20" font-style="italic" fill="var(--text)">b</text>
+          <text x="96" y="246" font-size="16" fill="var(--text-soft)">1</text>
+          <text x="122" y="272" font-size="16" fill="var(--text-soft)">z</text>
+          <text x="452" y="214" font-size="13" fill="var(--brand)">superficie libre</text>
+          <g stroke="var(--text-mute)" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+            <path d="M556 300H596"/>
+          </g>
+          <text x="548" y="288" font-size="13" fill="var(--text-mute)">V</text>
+          <text x="40" y="386" font-size="15" font-family="ui-monospace, monospace" fill="var(--text-soft)">Q = (1/n) · A · R^(2/3) · S₀^(1/2)</text>
+          <text x="480" y="386" font-size="12" fill="var(--text-mute)">S₀ = pendiente</text>
+        </svg>
+        <figcaption>Esquema de la sección de trabajo: fondo <i>b</i>, talud <i>z</i>, tirante <i>y</i> y pendiente de plantilla <i>S₀</i>.</figcaption>
+      </figure>
+    </div>
+
+    <div class="split" style="margin-top:2.5rem">
+      <figure class="figure figure--sim">
+        <img src="assets/img/fgv-simulador.jpg" alt="Captura del simulador de perfiles FGV: matriz de perfiles, parámetros del canal y gráfica del perfil M1." width="1280" height="800" loading="lazy">
+        <figcaption>Vista del simulador. Incluye la matriz de perfiles, los parámetros del canal y la gráfica del perfil M1.</figcaption>
+      </figure>
+      <div class="prose">
+        <p class="eyebrow">Herramienta 02</p>
         <h3>Simulador de perfiles FGV</h3>
         <ul class="chips tool-chips" aria-label="Cursos y conceptos">
           <li>Hidráulica</li><li>Canales</li><li>Flujo gradualmente variado</li>
@@ -216,45 +270,6 @@
         <p class="small muted">Herramienta didáctica. Para diseño, contrasta los resultados con el método de cálculo y las hipótesis del proyecto.</p>
         <p class="mt-2"><a class="btn btn--primary" href="herramientas/fgv.html">Abrir simulador <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
         <p class="small muted mt-2"><a href="herramientas/fgv.html" download>Descargar HTML</a> · funciona sin instalación</p>
-      </div>
-      <figure class="figure figure--sim">
-        <img src="assets/img/fgv-simulador.jpg" alt="Captura del simulador de perfiles FGV: matriz de perfiles, parámetros del canal y gráfica del perfil M1." width="1280" height="800" loading="lazy">
-        <figcaption>Vista del simulador actualizado. Incluye la matriz de perfiles, los parámetros del canal y la gráfica del perfil M1.</figcaption>
-      </figure>
-    </div>
-
-    <div class="split" style="margin-top:2.5rem">
-      <figure class="figure">
-        <div class="cartilla-preview" aria-hidden="true">
-          <div class="cartilla-preview__head"><span>Física divulgativa</span><span>20 ejercicios</span></div>
-          <div class="cartilla-preview__bar"><span></span></div>
-          <div class="cartilla-preview__body">
-            <p class="eyebrow">Ejercicio 03</p>
-            <h4>Boquilla para manguera de riego</h4>
-            <p class="small muted">Continuidad y Bernoulli con datos editables.</p>
-            <div class="cartilla-preview__card">
-              <span class="cartilla-preview__tag">Resuelto</span>
-              <p class="small">Progreso 7 de 20</p>
-            </div>
-          </div>
-        </div>
-        <figcaption>Vista esquemática de la cartilla: ejercicios con pasos, fórmulas y progreso.</figcaption>
-      </figure>
-      <div class="prose">
-        <p class="eyebrow">Herramienta 02</p>
-        <h3>Cartilla de dinámica de fluidos</h3>
-        <ul class="chips tool-chips" aria-label="Cursos y conceptos">
-          <li>Física de fluidos</li><li>Bernoulli</li><li>Venturi</li><li>Sifones</li>
-        </ul>
-        <p>20 ejercicios interactivos para explicar continuidad, Bernoulli, presión y aplicaciones. Cada uno trae datos editables, pasos de solución, fórmulas y una respuesta que se recalcula.</p>
-        <ul>
-          <li>20 ejercicios de continuidad, Bernoulli, Venturi, sifones y aplicaciones.</li>
-          <li>Fórmulas renderizadas con KaTeX y modo claro/oscuro.</li>
-          <li>Progreso guardado en el navegador y vista para imprimir.</li>
-        </ul>
-        <p class="small muted">Herramienta didáctica. Los datos de los ejercicios son editables; revisa las hipótesis antes de usarlos en diseño.</p>
-        <p class="mt-2"><a class="btn btn--primary" href="herramientas/ejercicios/cartilla">Abrir cartilla <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
-        <p class="small muted mt-2"><a href="herramientas/ejercicios/cartilla-dinamica-fluidos.zip" download>Descargar ZIP</a> · incluye HTML, CSS y JavaScript. Las fórmulas usan KaTeX desde CDN.</p>
       </div>
     </div>
   </div>
