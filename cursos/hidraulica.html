@@ -340,6 +340,63 @@ footer ul{list-style:none} footer li{padding:3px 0;border-bottom:1px dashed rgba
   .tb th,.tb td{white-space:normal;word-break:break-word;overflow-wrap:anywhere}
   .m,.sol p,.formula,.eqd{white-space:normal;overflow-wrap:anywhere;word-break:break-word}
 }
+/* LAB 08 · esquema estático de perfiles GVF */
+.gvf-static{overflow:hidden}
+.gvf-static .sim-head{padding-bottom:12px}
+.gvf-body{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;padding:16px 18px 0}
+.gvf-fig{min-width:0;margin:0}
+.gvf-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#071521}
+.gvf-scroll svg{display:block;width:100%;min-width:0;height:auto}
+.gvf-fig figcaption{margin-top:8px;color:var(--mut);font-size:12px;line-height:1.5}
+.gvf-legend{padding:2px 0 0;min-width:0}
+.gvf-legend h6,.gvf-h{font-family:var(--mono);font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--cy);margin:0 0 7px}
+.gvf-legend h6:not(:first-child){margin-top:16px}
+.gvf-legend ol{margin:0 0 0 17px;padding:0;color:var(--ink2);font-size:12.5px;line-height:1.55}
+.gvf-legend li{margin:0 0 8px;padding-left:2px}
+.gvf-legend li::marker{color:var(--te);font-family:var(--mono)}
+.gvf-legend p{color:var(--ink2);font-size:12.5px;line-height:1.55;margin:0}
+.gvf-h{padding:18px 18px 0;color:var(--te)}
+.gvf-slopes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;padding:0 18px;margin-top:9px}
+.gvf-slope{border:1px solid var(--line);border-radius:11px;padding:10px 10px 8px;background:rgba(11,26,46,.55);color:var(--te)}
+.gvf-slope.gvf-S{color:var(--bl)} .gvf-slope.gvf-C{color:var(--am)} .gvf-slope.gvf-H{color:var(--vi)} .gvf-slope.gvf-A{color:var(--mg)}
+.gvf-slope-head{display:flex;align-items:baseline;gap:6px;margin-bottom:2px}
+.gvf-slope-head b{font-family:var(--serif);font-size:22px;line-height:1;color:currentColor}
+.gvf-slope-head span{font-family:var(--mono);font-size:9.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--ink2)}
+.gvf-slope svg{display:block;width:100%;height:46px;margin:2px 0 4px;overflow:visible}
+.gvf-slope p{font-family:var(--mono);font-size:10.5px;color:var(--ink);line-height:1.4;margin:0}
+.gvf-slope small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--mut);line-height:1.4}
+.gvf-matrix-wrap{overflow-x:auto;margin:15px 18px 0;border:1px solid var(--line);border-radius:11px}
+.gvf-matrix{width:100%;min-width:590px;border-collapse:collapse;font-size:12.5px}
+.gvf-matrix caption{caption-side:top;text-align:left;padding:10px 12px 8px;color:var(--mut);font-family:var(--mono);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase}
+.gvf-matrix th,.gvf-matrix td{padding:8px 10px;border-top:1px solid var(--line);text-align:center}
+.gvf-matrix thead th{color:var(--ink2);font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.4px;text-transform:uppercase;vertical-align:bottom}
+.gvf-matrix thead small{display:block;color:var(--mut);font-size:9px;text-transform:none;letter-spacing:0;margin-top:2px}
+.gvf-matrix tbody th{text-align:left;color:var(--ink);font-weight:500;white-space:nowrap}
+.gvf-matrix tbody td{font-family:var(--mono);font-weight:700;color:var(--ink);background:rgba(63,214,246,.035)}
+.gvf-matrix tbody tr:nth-child(2) td{color:#9fc0ff;background:rgba(79,143,247,.05)}
+.gvf-matrix tbody tr:nth-child(3) td{color:#ffd27a;background:rgba(255,176,46,.05)}
+.gvf-matrix tbody tr:nth-child(4) td{color:#c9b8ff;background:rgba(167,139,250,.05)}
+.gvf-matrix tbody tr:nth-child(5) td{color:#ff9db5;background:rgba(255,93,143,.05)}
+.gvf-matrix td.gvf-no{color:var(--mut);font-weight:400;background:transparent}
+.gvf-tag{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:5px;border:1px solid currentColor;color:var(--te);font-family:var(--mono);font-size:9px;margin-right:5px;vertical-align:1px}
+.gvf-tag.gvf-S{color:var(--bl)} .gvf-tag.gvf-C{color:var(--am)} .gvf-tag.gvf-H{color:var(--vi)} .gvf-tag.gvf-A{color:var(--mg)}
+.gvf-note{margin:12px 18px 0;padding:10px 12px;border-left:2px solid var(--te);background:rgba(45,212,168,.06);color:var(--ink2);font-size:12.5px;line-height:1.55}
+.gvf-note b{color:var(--ink)}
+.gvf-cta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:15px 18px 18px;margin:0}
+.gvf-cta .btn-main{color:#03121d;font-size:12.5px;padding:10px 16px;box-shadow:none}
+.gvf-cta .btn-main:hover{transform:none;box-shadow:none}
+.gvf-cta > a:not(.btn):not(.btn-main){color:var(--cy);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:780px){
+ .gvf-scroll svg{min-width:620px}
+ .gvf-body{grid-template-columns:1fr}
+ .gvf-slopes{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .gvf-slope:nth-child(4),.gvf-slope:nth-child(5){grid-column:span 1}
+}
+@media(max-width:480px){
+ .gvf-slopes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gvf-slope:last-child{grid-column:span 2}
+}
+
 </style>
 </head>
 <body>
@@ -783,7 +840,7 @@ footer ul{list-style:none} footer li{padding:3px 0;border-bottom:1px dashed rgba
         <div class="sol"><p><b>①</b> yₙ≈1.90 m &gt; y_c=0.742 m ⟹ pendiente suave; y=3.5&gt;yₙ ⟹ <b>M1</b>.</p>
         <p><b>②</b> E(3.5)=3.5+0.0167=3.517; E(3.0)=3.0+0.0227=3.023. S_f(3.5)=(nV/R^{2/3})²=7.9×10⁻⁵; S_f(3.0)=1.18×10⁻⁴; S̄_f=9.8×10⁻⁵.</p>
         <p><b>③</b> <span class="m">Δx=(3.517−3.023)/(0.0004−0.000098)=1637 m</span> aguas arriba.</p></div>
-        <div class="res">Resultado: <b>≈1.64 km</b> para bajar 0.5 m — los M1 son larguísimos. El LAB 08 integra el perfil completo.</div>
+        <div class="res">Resultado: <b>≈1.64 km</b> para bajar 0.5 m — los M1 son larguísimos. El LAB 08 explica la clasificación; el Simulador de Perfiles FGV integra el perfil completo.</div>
       </div>
     </div>
     <aside class="rail-r"><div class="rail-in">
@@ -803,14 +860,101 @@ footer ul{list-style:none} footer li{padding:3px 0;border-bottom:1px dashed rgba
     </div></aside>
     <div class="tmain">
       <h3><span class="tno">2.2</span> Perfiles de flujo compuesto · laboratorio de perfiles</h3>
-      <p class="reveal">Un canal real encadena tramos: cambios de pendiente (M2→S2 con crítico en el quiebre), compuertas (M1 aguas arriba, M3 aguas abajo + resalto), entregas y caídas. El simulador integra cada tramo con el paso directo y los empalma en los controles. Tres configuraciones clásicas del programa:</p>
-      <div class="sim" id="lab-gvf"></div>
+      <p class="reveal">Un canal real encadena tramos: cambios de pendiente (M2→S2 con crítico en el quiebre), compuertas (M1 aguas arriba, M3 aguas abajo + resalto), entregas y caídas. Antes de integrar el perfil, el esquema siguiente permite clasificarlo con las cinco pendientes y las tres zonas; el cálculo interactivo queda en el Simulador de Perfiles FGV.</p>
+      <div class="sim gvf-static" id="lab-gvf">
+        <div class="sim-head">
+          <span class="lab-n">LAB 08</span>
+          <h5>Mapa de perfiles GVF: 5 pendientes y 3 zonas</h5>
+          <span class="sim-sub">Esquema estático para clasificar el perfil antes de calcular. El simulador interactivo queda enlazado al final.</span>
+        </div>
+
+        <div class="gvf-body">
+          <figure class="gvf-fig">
+            <div class="gvf-scroll">
+              <svg viewBox="0 0 900 300" role="img" aria-labelledby="gvfTitle gvfDesc">
+                <title id="gvfTitle">Zonas de un perfil de flujo gradualmente variado</title>
+                <desc id="gvfDesc">Corte esquemático de un canal con las líneas de tirante normal y tirante crítico. Se marcan tres zonas: por encima de la línea normal, entre las dos líneas y por debajo de la línea crítica.</desc>
+                <rect x="1" y="1" width="898" height="298" rx="16" fill="#081724" stroke="rgba(122,192,255,.24)"/>
+                <text x="22" y="28" fill="#8da7c2" font-family="ui-monospace,monospace" font-size="12" letter-spacing="1.6">CORTE LONGITUDINAL · EJEMPLO DE PENDIENTE SUAVE (M)</text>
+                <text x="878" y="28" text-anchor="end" fill="#8da7c2" font-family="ui-monospace,monospace" font-size="11">S₀ &lt; S_c · yₙ &gt; y_c</text>
+
+                <rect x="40" y="52" width="720" height="58" fill="#2dd4a8" opacity=".07"/>
+                <rect x="40" y="110" width="720" height="62" fill="#ffb02e" opacity=".07"/>
+                <rect x="40" y="172" width="720" height="58" fill="#ff5d8f" opacity=".07"/>
+
+                <path d="M40 70 C 240 78 500 88 760 104 L760 230 L40 230 Z" fill="#3fd6f6" opacity=".09"/>
+                <path d="M40 70 C 240 78 500 88 760 104" fill="none" stroke="#3fd6f6" stroke-width="2.4"/>
+
+                <path d="M40 230 L760 230 L760 244 L40 244 Z" fill="#123049" stroke="#ffb02e" stroke-width="1.8"/>
+                <line x1="40" y1="110" x2="760" y2="110" stroke="#2dd4a8" stroke-width="1.8" stroke-dasharray="7 5"/>
+                <line x1="40" y1="172" x2="760" y2="172" stroke="#ffb02e" stroke-width="1.8" stroke-dasharray="6 5"/>
+
+                <text x="14" y="114" fill="#2dd4a8" font-family="ui-monospace,monospace" font-size="12">yₙ</text>
+                <text x="14" y="176" fill="#ffb02e" font-family="ui-monospace,monospace" font-size="12">y_c</text>
+
+                <path d="M780 52 H792 V110 H780" fill="none" stroke="#2dd4a8" stroke-width="1.4"/>
+                <path d="M780 110 H792 V172 H780" fill="none" stroke="#ffb02e" stroke-width="1.4"/>
+                <path d="M780 172 H792 V230 H780" fill="none" stroke="#ff5d8f" stroke-width="1.4"/>
+                <text x="800" y="78" fill="#2dd4a8" font-family="ui-monospace,monospace" font-size="12" font-weight="700">Zona 1</text>
+                <text x="800" y="92" fill="#8da7c2" font-family="ui-monospace,monospace" font-size="10">y &gt; yₙ</text>
+                <text x="800" y="138" fill="#ffb02e" font-family="ui-monospace,monospace" font-size="12" font-weight="700">Zona 2</text>
+                <text x="800" y="152" fill="#8da7c2" font-family="ui-monospace,monospace" font-size="10">entre yₙ y y_c</text>
+                <text x="800" y="198" fill="#ff5d8f" font-family="ui-monospace,monospace" font-size="12" font-weight="700">Zona 3</text>
+                <text x="800" y="212" fill="#8da7c2" font-family="ui-monospace,monospace" font-size="10">y &lt; y_c</text>
+
+                <text x="40" y="270" fill="#8da7c2" font-family="ui-monospace,monospace" font-size="10">Fondo del canal</text>
+                <text x="760" y="270" text-anchor="end" fill="#8da7c2" font-family="ui-monospace,monospace" font-size="10">Sentido del flujo →</text>
+              </svg>
+            </div>
+            <figcaption>El orden de las líneas cambia con la pendiente: en M, yₙ queda por encima de y_c; en S, se invierte. Las zonas siempre se leen respecto a ambas líneas.</figcaption>
+          </figure>
+
+          <aside class="gvf-legend">
+            <h6>Las 3 zonas</h6>
+            <ol>
+              <li><b>Zona 1.</b> Por encima de yₙ y de y_c. El agua es lenta y profunda.</li>
+              <li><b>Zona 2.</b> Entre yₙ y y_c. Es la franja de transición; el perfil puede acercarse a uno u otro límite.</li>
+              <li><b>Zona 3.</b> Por debajo de y_c. El flujo es rápido y superficial.</li>
+            </ol>
+            <h6>Regla de lectura</h6>
+            <p>Primero compara la pendiente con la crítica. Después mira en qué zona cae el tirante. La intersección de ambos datos da la letra y el número del perfil.</p>
+          </aside>
+        </div>
+
+        <h6 class="gvf-h">Las 5 pendientes</h6>
+        <div class="gvf-slopes">
+          <article class="gvf-slope gvf-M"><div class="gvf-slope-head"><b>M</b><span>Suave</span></div><svg viewBox="0 0 160 62" aria-hidden="true"><path d="M8 22 L152 38" stroke="currentColor" stroke-width="3" fill="none"/><path d="M8 13 L152 29" stroke="#3fd6f6" stroke-width="2" fill="none"/></svg><p>S₀ &lt; S_c</p><small>yₙ &gt; y_c</small></article>
+          <article class="gvf-slope gvf-S"><div class="gvf-slope-head"><b>S</b><span>Fuerte</span></div><svg viewBox="0 0 160 62" aria-hidden="true"><path d="M8 14 L152 48" stroke="currentColor" stroke-width="3" fill="none"/><path d="M8 25 L152 59" stroke="#3fd6f6" stroke-width="2" fill="none"/></svg><p>S₀ &gt; S_c</p><small>yₙ &lt; y_c</small></article>
+          <article class="gvf-slope gvf-C"><div class="gvf-slope-head"><b>C</b><span>Crítica</span></div><svg viewBox="0 0 160 62" aria-hidden="true"><path d="M8 18 L152 42" stroke="currentColor" stroke-width="3" fill="none"/><path d="M8 9 L152 33" stroke="#3fd6f6" stroke-width="2" fill="none"/></svg><p>S₀ = S_c</p><small>yₙ = y_c</small></article>
+          <article class="gvf-slope gvf-H"><div class="gvf-slope-head"><b>H</b><span>Horizontal</span></div><svg viewBox="0 0 160 62" aria-hidden="true"><path d="M8 34 L152 34" stroke="currentColor" stroke-width="3" fill="none"/><path d="M8 23 L152 23" stroke="#3fd6f6" stroke-width="2" fill="none"/></svg><p>S₀ = 0</p><small>no hay yₙ</small></article>
+          <article class="gvf-slope gvf-A"><div class="gvf-slope-head"><b>A</b><span>Adversa</span></div><svg viewBox="0 0 160 62" aria-hidden="true"><path d="M8 48 L152 16" stroke="currentColor" stroke-width="3" fill="none"/><path d="M8 57 L152 25" stroke="#3fd6f6" stroke-width="2" fill="none"/></svg><p>S₀ &lt; 0</p><small>no hay yₙ</small></article>
+        </div>
+
+        <div class="gvf-matrix-wrap">
+          <table class="gvf-matrix">
+            <caption>Matriz de clasificación: pendiente × zona</caption>
+            <thead><tr><th>Pendiente</th><th>Zona 1<br><small>sobre yₙ</small></th><th>Zona 2<br><small>entre yₙ y y_c</small></th><th>Zona 3<br><small>bajo y_c</small></th></tr></thead>
+            <tbody>
+              <tr><th><span class="gvf-tag gvf-M">M</span> Suave</th><td>M1</td><td>M2</td><td>M3</td></tr>
+              <tr><th><span class="gvf-tag gvf-S">S</span> Fuerte</th><td>S1</td><td>S2</td><td>S3</td></tr>
+              <tr><th><span class="gvf-tag gvf-C">C</span> Crítica</th><td>C1</td><td>C2</td><td>C3</td></tr>
+              <tr><th><span class="gvf-tag gvf-H">H</span> Horizontal</th><td class="gvf-no">—</td><td>H2</td><td>H3</td></tr>
+              <tr><th><span class="gvf-tag gvf-A">A</span> Adversa</th><td class="gvf-no">—</td><td>A2</td><td>A3</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="gvf-note"><b>De 15 combinaciones a 13 perfiles.</b> H1 y A1 no existen porque en pendiente horizontal o adversa no hay tirante normal. Si se excluye C2, que es el estado crítico uniforme y no un perfil gradual, quedan los 12 perfiles clásicos de Chow.</div>
+
+        <p class="gvf-cta"><a class="btn-main" href="../herramientas/fgv.html">Abrir Simulador de Perfiles FGV <span aria-hidden="true">→</span></a> <a href="../hidraulica-digital.html#herramientas">Verlo como Herramienta 01 en Hidráulica Digital</a></p>
+      </div>
+
       <div class="box ej reveal"><div class="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg>Ejemplo numérico 2.2 · Localizar el resalto tras una compuerta</div>
         <h5>Canal rectangular b=4 m, Q=12 m³/s (q=3), n=0.015, S₀=0.0008 (suave). Compuerta con y₁=C_c·a=0.40 m. ¿Dónde ocurre el resalto?</h5>
         <div class="sol"><p><b>①</b> yₙ: resolver Manning ⟹ yₙ≈1.72 m; conjugada de yₙ: y₁' = (yₙ/2)(√(1+8Frₙ²)−1) con Frₙ=Vₙ/√(gyₙ)=1.744/4.11=0.424 ⟹ y₁'≈0.55 m.</p>
         <p><b>②</b> El M3 parte de 0.40 m y crece; el resalto ocurre donde y_M3 ≈ 0.55 m. Integrando (2.2) desde la compuerta: E(0.40)=3.267, E(0.55)=0.55+ (3/0.55)²/19.62=2.068; S̄_f≈0.0125 ⟹ Δx=(2.068−3.267)/(0.0008−0.0125)≈102 m.</p>
         <p><b>③</b> Tras el resalto, tirante ≈ yₙ (perfil uniforme aguas abajo).</p></div>
-        <div class="res">Resultado: resalto a <b>≈100 m</b> de la compuerta. El modo «Compuerta + M3 + resalto» del LAB 08 lo dibuja y lo localiza automáticamente.</div>
+        <div class="res">Resultado: resalto a <b>≈100 m</b> de la compuerta. Puedes reproducir el cálculo y ver el perfil en el <a href="../herramientas/fgv.html">Simulador de Perfiles FGV</a>.</div>
       </div>
     </div>
     <aside class="rail-r"><div class="rail-in">
@@ -1146,7 +1290,7 @@ footer ul{list-style:none} footer li{padding:3px 0;border-bottom:1px dashed rgba
     </div></aside>
     <div class="tmain">
       <h3><span class="tno">L.2</span> Flujo libre variado: perfiles y resalto</h3>
-      <p class="reveal">Dos prácticas de 2 h (programa 040533, Unidad 2): <b>① flujo gradualmente variado: perfiles de flujo; ② flujo rápidamente variado: resalto hidráulico</b>. Se apoyan en los simuladores <a href="#lab-gvf">LAB 08</a> y <a href="#lab-jump">LAB 09</a> para predecir antes de medir.</p>
+      <p class="reveal">Dos prácticas de 2 h (programa 040533, Unidad 2): <b>① flujo gradualmente variado: perfiles de flujo; ② flujo rápidamente variado: resalto hidráulico</b>. Se apoyan en la clasificación del <a href="#lab-gvf">LAB 08</a> y en el simulador <a href="#lab-jump">LAB 09</a> para predecir antes de medir.</p>
       <div class="box proto reveal"><div class="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6v4l4 8a4 4 0 0 1-4 6H9a4 4 0 0 1-4-6l4-8V3Z"/><path d="M8 3h8"/></svg>Protocolo · Perfiles de flujo (GVF)</div>
         <ol>
           <li>Fijar Q y S₀ (suave). Instalar un vertedero/compuerta de cola que eleve el tirante → perfil M1.</li>
@@ -1779,62 +1923,8 @@ Lab("lab-trans",{title:"Transiciones · lomo y contracción con estrangulamiento
  readouts:(s,D)=>[["E₁",fmt(D.E1,3)+" m","info"],["Δz_máx",fmt(D.dzmax,3)+" m","warn"],["y₁ efectivo",fmt(D.y1eff,2)+" m",D.choked?"bad":"ok"],["Estado",D.choked?"AHOGADO":"libre",D.choked?"bad":"ok"]],
  badge:(s,D)=>D.choked?["ESTRANGULAMIENTO",PAL.mg]:null});
 
-/* ================================================================
-   LAB 08 · PERFILES GVF + COMPUESTOS
-================================================================ */
-Lab("lab-gvf",{title:"Perfiles de flujo gradualmente variado y compuestos",acc:PAL.te,h:400,
- sub:"Integra dy/dx=(S₀−S_f)/(1−Fr²) por paso directo. Tres configuraciones: perfil simple, cambio de pendiente, compuerta+M3+resalto.",
- def:{modo:"simple",Q:10,b:5,n:.02,S0:.0004,S02:.006,yctrl:3.5,a:.5,L:2500,yn:true,ycl:true,N:140},
- controls:[
-  {t:"seg",k:"modo",l:"Configuración",opts:[["simple","Perfil simple"],["quiebre","M2→S2"],["compuerta","Compuerta+M3"]]},
-  {t:"range",k:"Q",l:"Caudal Q",min:2,max:30,step:.5,u:"m³/s",d:1},
-  {t:"range",k:"b",l:"Ancho b",min:2,max:10,step:.5,u:"m",d:1},
-  {t:"range",k:"n",l:"n Manning",min:.012,max:.035,step:.001,d:3},
-  {t:"range",k:"S0",l:"Pendiente S₀ (tramo 1)",min:.0001,max:.003,step:.0001,d:4},
-  {t:"range",k:"S02",l:"Pendiente S₀ (tramo 2)",min:.003,max:.02,step:.001,d:3},
-  {t:"range",k:"yctrl",l:"Tirante control (presa)",min:.5,max:6,step:.1,u:"m",d:1},
-  {t:"range",k:"a",l:"Abertura compuerta a",min:.1,max:1.2,step:.05,u:"m"},
-  {t:"range",k:"L",l:"Longitud L",min:500,max:6000,step:100,u:"m",d:0},
-  {t:"range",k:"N",l:"Partículas",min:50,max:280,step:10,d:0},
-  {t:"toggle",k:"yn",l:"Línea yₙ"},
-  {t:"toggle",k:"ycl",l:"Línea y_c"}],
- compute:S=>{const q=S.Q/S.b,yc=Math.cbrt(q*q/G);const yn1=ynRect(S.Q,S.b,S.n,S.S0);const yn2=ynRect(S.Q,S.b,S.n,S.S02);
-  let tipo="—";if(S.modo==="simple"){tipo=S.yctrl>yn1?"M1":(S.yctrl>yc?"M2":"M3");}
-  else if(S.modo==="quiebre")tipo="M2 → S2";else tipo="M1 · M3 · resalto";
-  return{q,yc,yn1,yn2,tipo};},
- init(s){s.p=[];for(let i=0;i<300;i++)s.p.push({x:Math.random(),y:Math.random()});s.aux.prof=null;s.aux.key="";},
- profile(s,D){const S=s.S;const key=JSON.stringify(S);if(s.aux.key===key&&s.aux.prof)return s.aux.prof;
-  let prof=[];const L=S.L;
-  if(S.modo==="simple"){const target=isFinite(D.yn1)?D.yn1:D.yc*1.01;
-   const dir=S.yctrl>D.yc?-1:1;const pts=gvfRect(S.Q,S.b,S.n,S.S0,S.yctrl,dir,L,clamp(target,.05,20));
-   prof=pts.map(p=>[dir<0?L+p[0]:p[0],p[1]]);if(dir<0)prof.reverse();}
-  else if(S.modo==="quiebre"){const xbreak=L*.5;
-   const up=gvfRect(S.Q,S.b,S.n,S.S0,D.yc*1.001,-1,xbreak,D.yn1*.999).map(p=>[xbreak+p[0],p[1]]).reverse();
-   const dn=gvfRect(S.Q,S.b,S.n,S.S02,D.yc*.999,1,L-xbreak,D.yn2*1.001).map(p=>[xbreak+p[0],p[1]]);
-   prof=up.concat(dn);}
-  else{const y1=.61*S.a;const Egate=y1+S.q*S.q/(2*G*y1*y1);const yup=yFromE(S.q,Egate,"sub")||D.yn1;
-   const xg=L*.3;const up=gvfRect(S.Q,S.b,S.n,S.S0,yup,-1,xg,D.yn1*.999).map(p=>[xg+p[0],p[1]]).reverse();
-   const m3=gvfRect(S.Q,S.b,S.n,S.S0,y1,1,L-xg,D.yc*.98);
-   let jumpX=null;const conj=y=>{const V=S.q/y,Fr=V/Math.sqrt(G*y);return y/2*(Math.sqrt(1+8*Fr*Fr)-1);};
-   for(const p of m3){if(conj(p[1])>=D.yn1*.98){jumpX=xg+p[0];break;}}
-   prof=up.concat(m3.map(p=>[xg+p[0],p[1]]));
-   if(jumpX!==null){prof=prof.filter(p=>p[0]<=jumpX);prof.push([jumpX,D.yn1]);prof.push([L,D.yn1]);s.aux.jumpX=jumpX;}else s.aux.jumpX=null;}
-  s.aux.key=key;s.aux.prof=prof;return prof;},
- update(s,dt){const n=Math.round(s.S.N);for(let i=0;i<n;i++){const p=s.p[i];p.x+=dt*.06;if(p.x>1){p.x=0;p.y=Math.random();}}},
- draw(s,D){const c=s.ctx,W=s.W,H=s.H,S=s.S;c.clearRect(0,0,W,H);grid(c,W,H);
-  const prof=s.cfg.profile(s,D);const x0=10,x1=W-10,by=H*.85,sc=H*.55/7;const X=x=>x0+x/S.L*(x1-x0),Y=y=>by-y*sc;
-  const bed=x=>S.modo==="quiebre"?(x<S.L*.5?0:-(x-S.L*.5)*S.S02):0;
-  c.beginPath();c.moveTo(x0,by);for(let i=0;i<=100;i++){const x=i/100*S.L;c.lineTo(X(x),Y(bed(x)));}c.lineTo(x1,by+40);c.lineTo(x0,by+40);c.closePath();c.fillStyle="rgba(18,48,73,.8)";c.fill();c.strokeStyle=PAL.am;c.lineWidth=2;c.stroke();
-  c.beginPath();prof.forEach((p,i)=>{const px=X(p[0]),py=Y(bed(p[0])+p[1]);i?c.lineTo(px,py):c.moveTo(px,py);});
-  c.strokeStyle=PAL.cy;c.lineWidth=2.2;c.stroke();
-  const n=Math.round(S.N);for(let i=0;i<n;i++){const p=s.p[i];const x=p.x*S.L;let y=D.yc;for(const q of prof){if(q[0]>=x){y=q[1];break;}}const px=X(x),py=Y(bed(x)+y*p.y);dot(c,px,py,2,PAL.cy);}
-  if(S.yn&&isFinite(D.yn1)){c.strokeStyle=PAL.gn;c.setLineDash([5,4]);c.beginPath();c.moveTo(x0,Y(D.yn1));c.lineTo(X(S.L*.5),Y(D.yn1));if(S.modo==="quiebre")c.lineTo(x1,Y(bed(S.L)+D.yn2));else c.lineTo(x1,Y(D.yn1));c.stroke();c.setLineDash([]);txt(c,"yₙ",x1-24,Y(D.yn1)-4,PAL.gn,10);}
-  if(S.ycl){c.strokeStyle=PAL.am;c.setLineDash([4,5]);c.beginPath();c.moveTo(x0,Y(D.yc));c.lineTo(x1,Y(bed(S.L)+D.yc));c.stroke();c.setLineDash([]);txt(c,"y_c",x1-26,Y(D.yc)+12,PAL.am,10);}
-  if(S.modo==="compuerta"){const xg=X(S.L*.3);c.fillStyle="#123049";c.fillRect(xg-3,Y(4),6,(4-.61*S.a)*sc);c.strokeStyle=s.acc;c.strokeRect(xg-3,Y(4),6,(4-.61*S.a)*sc);
-   if(s.aux.jumpX){const jx=X(s.aux.jumpX);c.strokeStyle=PAL.mg;c.lineWidth=3;c.beginPath();c.moveTo(jx,Y(0));c.lineTo(jx,Y(D.yn1));c.stroke();txt(c,"resalto",jx+4,Y(D.yn1)-6,PAL.mg,10);}}
-  chip(c,D.tipo,14,14,s.acc);},
- readouts:(s,D)=>[["Tipo",D.tipo,"info"],["yₙ",isFinite(D.yn1)?fmt(D.yn1,2)+" m":"∞","ok"],["y_c",fmt(D.yc,2)+" m","warn"],["S_c vs S₀",s.S.S0<.001?"suave":"ver LAB",""]],
- badge:(s,D)=>s.S.modo==="compuerta"&&s.aux.jumpX?["Resalto a "+fmt(s.aux.jumpX,0)+" m",PAL.te]:null});
+/* LAB 08 · ESQUEMA ESTÁTICO: no usa el motor de simuladores; se conserva la numeración. */
+labCount++;
 
 /* ================================================================
    LAB 09 · RESALTO · CUENCO DISIPADOR
