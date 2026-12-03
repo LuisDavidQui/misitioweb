@@ -2044,7 +2044,7 @@ Lab("lab-hammer",{title:"Golpe de ariete y chimenea de equilibrio",acc:PAL.vi,h:
   const Ap=Math.PI*Math.pow(S.D/1000,2)/4;const Tosc=2*Math.PI*Math.sqrt(S.L*Ap/(G*S.At));const zmax=S.V0*Math.sqrt(S.L*Ap/(G*S.At));
   return{c,Tr,rapid,dh,Ap,Tosc,zmax,pbar:dh/10.33};},
  init(s){s.aux.t=0;s.aux.hist=[];},
- update(s,dt){s.aux.t+=dt;const D=s.D();const t=s.aux.t;
+ update(s,dt){const S=s.S;s.aux.t+=dt;const D=s.D();const t=s.aux.t;
   let h;if(S.tank){h=D.zmax*Math.sin(TAU*t/D.Tosc)*Math.exp(-t/(D.Tosc*1.5));}
   else{const period=4*S.L/D.c;const ph=(t%period)/period;h=ph<.5?D.dh:-D.dh;h*=Math.exp(-t/(period*3));if(t<S.Tc)h*=t/S.Tc;}
   s.aux.h=h;s.aux.hist.push([t,h]);if(s.aux.hist.length>300)s.aux.hist.shift();},
